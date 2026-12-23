@@ -390,7 +390,7 @@
 	
 	\textcolor{bleu}{Densit\'e d'\'energie \'electromagn\'etique $(\omega_{em})$, \'electrique $(\omega_e)$, magn\'etique $(\omega_m)$ :}
 	\[ \omega_{em}=\omega_e+\omega_m=\frac12\varepsilon_0E^2+\frac{1}{2\mu_0}B^2,\quad\omega_e=\frac12\varepsilon_0E^2,\quad\omega_m=\frac{1}{2\mu_0}B^2 \]
-	Au fait : \fbox{\'Energie EM = Rayonnement}
+	Au fait : \fbox{\'Energie \'Electromagn\'etique = Rayonnement}
 	
 	\renewcommand{\tcol}{red!80!black}\titre{Vecteur de Poynting et transport d'\'energie :}
 	Vecteur de Poynting $(\Pv)$ d\'ecrit le trajectoire de propagation de l'\'energie \'electromagn\'etique.
@@ -592,6 +592,44 @@
 	
 	Les champs $\E$ et $\B$ sont perpendiculaires au sens de propagation $\vec{e_x}$ (ou $\vec{e_x}$), donc on dit que \textbf{$\E$ et $\B$ sont transrverses \`a une onde plane}.
 	
+	\renewcommand{\tcol}{red!80!black}\titre{Structure de l'Onde Plane Progressive dans le vide :}
+	
+	Une onde plane progressive dans le vide ($\rho = 0$ et $\vec{j} = \vec{0}$) est une onde électromagnétique se propageant sans atténuation à la vitesse $c$, dont les champs $\vec{E}$ et $\vec{B}$ sont uniformes sur tout plan perpendiculaire à la direction de propagation. 
+	\[\|\E\| = c\|\B\|\]
+	
+	$\hookrightarrow$ Cette relation semble que $\omega_e = \omega_m$.
+	
+	$\hookrightarrow$ Le vecteur de Poynting $\vec{\pi}$ dirige vers le sens de $\vec{u_z}$.
+	
+	\begin{figure}[h]
+		\centering
+		\begin{tikzpicture}[>=stealth]
+			% axes
+			\draw[->, thick] (0,0) -- (9.5,0) node[right] {$z$};
+			\draw[->, thick] (0,0) -- (0,2.5) node[above] {$x$};
+			\draw[->, thick] (0,0) -- (-1.6,-1.3) node[below left] {$y$};
+			
+			% champ E (plan xOz)
+			\draw[very thick, red, domain=0:8, samples=200]
+			plot (\x, {1.6*sin(90*\x)});
+			% champ B (plan yOz)
+			\draw[very thick, blue, domain=0:8, samples=200]
+			plot ({\x - 0.66*sin(90*\x)}, {-0.54*sin(90*\x)});
+			
+			% vecteurs
+			\foreach \z/\s in {1/1, 3/-1, 5/1, 7/-1}{
+				\draw[->, thick, red] (\z,0) -- (\z, {1.6*\s});
+				\draw[->, thick, blue] (\z,0) -- ({\z - 0.66*\s}, {-0.54*\s});
+			}
+			\node[red] at (1,1.9) {$\vec{E}$};
+			\node[blue] at (0.2,-0.85) {$\vec{B}$};
+			
+			% direction de propagation
+			\draw[->, very thick] (8.2,0.4) -- (9.4,0.4) node[midway, above] {$\vec{u}_z$};
+		\end{tikzpicture}
+		\caption{Onde plane progressive transversale : $\vec{E} \perp \vec{B} \perp \vec{u}_z$, en phase.}
+	\end{figure}
+	
 	\renewcommand{\tcol}{red!80!black}\titre{Onde Sph\'erique Progressive :}
 	Une onde sph\'erique progressive est une onde sph\'erique s'\'eloigne de sa source \`a tout instant t.
 	
@@ -627,7 +665,8 @@
 		\caption{Onde sph\'erique progressive s'\'eloignant de la source $S$.}
 	\end{figure}
 	
-	\newpage
+	\textcolor{blue}{$\hookrightarrow$ Les vecteurs $\B$, $\E$ et $\vec(u_z)$ forment un tri\`ere direct, alors on dit que cette onde est \textbf{transversale}.}
+	
 	\renewcommand{\tcol}{vert}\titre{\'Equation d'onde/\'Equation de Propagation G\'en\'erale d'une Onde Sph\'erique Progressive :}
 	
 	\[\frac{\partial^2}{\partial r^2}(rF) - \frac{1}{c^2}\frac{\partial^2}{\partial t^2}(rF) = 0\]
