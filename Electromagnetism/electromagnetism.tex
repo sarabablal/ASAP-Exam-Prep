@@ -64,7 +64,7 @@
 		\item[$\j$ :] la densit\'e de courant d\'ecrit le flux local de charges \'electriques en mvt.
 		
 	\end{itemize}
-
+	
 	\textbf{\'Equations de continuit\'e : \underline{conservation de la charge}.}
 	
 	La charge \'electrique se d\'eplace d'une r\'egion \`a une autre et on peut exprimer cette loi par l'eq de continuit\'e :
@@ -393,9 +393,10 @@
 	Au fait : \fbox{\'Energie EM = Rayonnement}
 	
 	\renewcommand{\tcol}{red!80!black}\titre{Vecteur de Poynting et transport d'\'energie :}
-	Vecteur de Poynting $(\Pv)$ d\'ecrit le trajectoire de propagation de l'\'energie EM.
+	Vecteur de Poynting $(\Pv)$ d\'ecrit le trajectoire de propagation de l'\'energie \'electromagn\'etique.
 	\[ \boxed{\Pv=\frac{1}{\mu_0}\E\wedge\B} \]
-	\begin{center}
+	\begin{figure}
+		\centering
 		\begin{tikzpicture}[>=stealth,scale=1.35]
 			% axes
 			\draw[black,->] (-0.9,0)--(7.2,0);
@@ -409,7 +410,8 @@
 			\draw[->,line width=1.8pt] (2.094,0)--++(0.95,0.65) node[right,fill=white,inner sep=1pt]{$\B$};
 			\draw[->,line width=1.8pt] (2.094,0)--++(1.4,0) node[below,fill=white,inner sep=1pt,yshift=-2pt]{$\Pv$};
 		\end{tikzpicture}
-	\end{center}
+		\caption{Repr\'esentation graphique de propagation de l'OEM}
+	\end{figure}
 	Pour calculer le vecteur de Poynting dans une p\'eriode de temps $(T)$, on utilise la valeur moyenne du vecteur de Poynting $(\langle\Pv\rangle)$.
 	\[ \boxed{\langle\Pv\rangle=\frac1T\int_0^T|\Pv|\,dt}\qquad T:\text{ p\'eriode} \]
 	Pour calculer l'\'energie propag\'ee \`a travers une surface par rapport au temps, autrement dit, pour calculer l'\'energie EM dans syst\`eme, on utilise la puissance moyenne $(P_{moy})$
@@ -457,6 +459,213 @@
 	
 	\renewcommand{\tcol}{bleu}
 	
-	\renewcommand{\tcol}{vert}\titre{Interpr\'etation Phyisique :}
+	\textbf{Forme Locale :}
+	\[ \n\cdot\Pv+\dd{\omega_{em}}{t}+\j\cdot\E=0 \]
+	\textbf{Forme Int\'egrale :}
+	\[ \int_{\mathcal{V}} \vec{\nabla} \cdot \vec{\pi} \, d\tau + \int_{\mathcal{V}} \frac{\partial w_{em}}{\partial t} \, d\tau = -\int_{\mathcal{V}} \vec{j} \cdot \vec{E} \, d\tau \implies \oint_{\mathcal{S}} \vec{\pi} \cdot d\vec{S} + \frac{d}{dt} \int_{\mathcal{V}} w_{em} \, d\tau = -\mathcal{P}_{\text{Joule}}\]
+	\textcolor{blue}{$\hookrightarrow$ $\oint_{\mathcal{S}} \vec{\pi} \cdot d\vec{S}$ :} flux d'\'energie sortant \`a travers la surface $\mathcal{S}$.\\
+	\textcolor{blue}{$\hookrightarrow$ $\frac{d}{dt} \int_{\mathcal{V}} w_{em} \, d\tau$ :} variation de l'\'energie stock\'ee dans $\mathcal{V}$. \\
+	\textcolor{blue}{$\hookrightarrow$ $-\mathcal{P}_{\text{Joule}}$ :} puissance c\'ed\'ee aux charges dans $\mathcal{V}$.
+	
+	\renewcommand{\tcol}{red!80!black}\titre{Onde Plane Progressive :}
+	Une onde plane progressive est une onde plane change sa propagation vers une direction fixe caract\'eris\'ee par un vecteur unitaire $\vec{e_u} = \alpha\vec{e_x}+\beta\vec{e_y}+\gamma\vec{e_z}$ avec ($\alpha^2+\beta^2+\gamma^2=1$), \`a tout instant t.
+	
+	\begin{figure}[h]
+		\centering
+		\begin{tikzpicture}[>=stealth]
+			% repere
+			\draw[->] (0,0) -- (0,3.2) node[above] {$z$};
+			\draw[->] (0,0) -- (7.5,0) node[right] {$y$};
+			\draw[->] (0,0) -- (-1.5,-1.3) node[below] {$x$};
+			\node[below right] at (0,0) {$O$};
+			
+			\begin{scope}[rotate=20]
+				\draw[dashed] (0,0) -- (6.5,0);
+				% plans d'onde
+				\foreach \x in {2.5,4,5.5}{
+					\filldraw[draw=blue!70!black, fill=blue!20, fill opacity=0.5]
+					(\x-0.4,-1.3) -- (\x+0.4,-0.7) -- (\x+0.4,1.3) -- (\x-0.4,0.7) -- cycle;
+				}
+				% vecteur unitaire et propagation
+				\draw[->, very thick, red] (0,0) -- (1.2,0) node[midway, below] {$\vec{e_u}$};
+				\draw[->, very thick, red] (5.5,0) -- (7,0) node[right] {propagation};
+				% point M du plan
+				\coordinate (H) at (4,0);
+				\coordinate (M) at (4.2,0.8);
+				\fill (H) circle (1.5pt) node[below right] {$H$};
+				\fill (M) circle (1.5pt) node[above] {$M$};
+				\draw[->, thick] (0,0) -- (M) node[midway, above] {$\vec{r}$};
+				\draw (H) -- (M);
+				\node[blue!70!black] at (4.2,1.7) {$\Pi$};
+			\end{scope}
+		\end{tikzpicture}
+		\caption{Onde plane progressive se propageant suivant $\vec{e_u}$.}
+	\end{figure}
+	
+	\renewcommand{\tcol}{vert}\titre{\'Equation d'onde / \'Equation de Propagation G\'en\'erale d'une Onde Plane Progressive :}
+	\[\frac{\partial^2 f(u, t)}{\partial u^2} - \frac{1}{c^2}\,\frac{\partial^2 f(u, t)}{\partial t^2} = 0\]
+	Si on choisit la direction selon l'axe $OX$, l'\'equation d'onde devient :
+	\[\frac{\partial^2 f(x, t)}{\partial x^2} - \frac{1}{c^2}\,\frac{\partial^2 f(x, t)}{\partial t^2} = 0\]
+	\renewcommand{\tcol}{vert}\titre{Solution G\'en\'erale de l'\'Equation d'onde / \'Equation de Propagation d'une Onde Plane Progressive :}
+	\[F(u, t) = f(u - ct) + g(u + ct)\]
+	Si on choisit la direction selon l'axe $OX$, la solution de l'\'equation d'onde devient :
+	\[F(x, t) = f(x - ct) + g(x + ct)\]
+	
+	\textcolor{vert}{\textbf{Interpr\'etation Phyisique :}}
+	
+	$f(u - ct)$ repr\'esente la propagation de l'\textbf{onde plane progressive} \underline{sans d\'eformation} dans le sens des $x$ croissants (positifs).
+	
+	\begin{figure}[h]
+		\centering
+		\begin{tikzpicture}[>=stealth]
+			\draw[->] (0,0) -- (8.5,0) node[right] {$x$};
+			\draw[->] (0,0) -- (0,2.2) node[above] {$f(u-ct)$};
+			\draw[thick, blue, domain=0:8, samples=150] plot (\x, {1.5*exp(-3*(\x-2)^2)});
+			\draw[thick, blue, dashed, domain=0:8, samples=150] plot (\x, {1.5*exp(-3*(\x-5.5)^2)});
+			\node[blue] at (2,1.8) {$t=0$};
+			\node[blue] at (5.5,1.8) {$t=t_1>0$};
+			\draw[->, very thick, red] (2.7,1) -- (4.7,1) node[midway, above] {$ct_1$};
+		\end{tikzpicture}
+		\caption{Propagation sans d\'eformation dans le sens croissant.}
+	\end{figure}
+	
+	$g(u + ct)$ repr\'esente la propagation de l'\textbf{onde plane progressive} \underline{sans d\'eformation} dans le sens des $x$ d\'ecroissants.
+	
+	\begin{figure}[h]
+		\centering
+		\begin{tikzpicture}[>=stealth]
+			\draw[->] (0,0) -- (8.5,0) node[right] {$x$};
+			\draw[->] (0,0) -- (0,2.2) node[above] {$g(u+ct)$};
+			\draw[thick, red, domain=0:8, samples=150] plot (\x, {1.5*exp(-3*(\x-6)^2)});
+			\draw[thick, red, dashed, domain=0:8, samples=150] plot (\x, {1.5*exp(-3*(\x-2.5)^2)});
+			\node[red] at (6,1.8) {$t=0$};
+			\node[red] at (2.5,1.8) {$t=t_1>0$};
+			\draw[->, very thick, blue] (5.3,1) -- (3.3,1) node[midway, above] {$ct_1$};
+		\end{tikzpicture}
+		\caption{Propagation sans d\'eformation dans le sens d\'ecroissant.}
+	\end{figure}
+	
+	\textcolor{blue}{$\rightarrow$ La \textbf{Solution G\'en\'erale} est la \underline{superposition} de ces deux ondes planes progressives.}
+	
+	\begin{figure}[h]
+		\centering
+		\begin{tikzpicture}[>=stealth,
+			declare function={
+				f(\x)=1.2*exp(-4*\x*\x);
+				g(\x)=0.7*exp(-4*\x*\x);
+			}]
+			
+			% --- 1) avant ---
+			\node[font=\bfseries] at (4,2.1) {1) Avant : les deux ondes se rapprochent};
+			\draw[->] (0,0) -- (8.5,0) node[right] {$x$};
+			\draw[very thick, blue, domain=0:8, samples=200] plot (\x, {f(\x-1.8)});
+			\draw[very thick, red, domain=0:8, samples=200] plot (\x, {g(\x-6.2)});
+			\draw[->, thick, blue] (2.3,0.8) -- (3.3,0.8) node[midway, above] {$f$};
+			\draw[->, thick, red] (5.7,0.8) -- (4.7,0.8) node[midway, above] {$g$};
+			
+			% --- 2) rencontre ---
+			\begin{scope}[yshift=-3.8cm]
+				\node[font=\bfseries] at (4,2.6) {2) Superposition : on additionne ($f+g$)};
+				\draw[->] (0,0) -- (8.5,0) node[right] {$x$};
+				\draw[thick, dashed, blue, domain=0:8, samples=200] plot (\x, {f(\x-4)});
+				\draw[thick, dashed, red, domain=0:8, samples=200] plot (\x, {g(\x-4)});
+				\draw[very thick, violet, domain=0:8, samples=200] plot (\x, {f(\x-4)+g(\x-4)});
+				\node[violet, right] at (4.3,1.6) {$f+g$};
+			\end{scope}
+			
+			% --- 3) apres ---
+			\begin{scope}[yshift=-7.1cm]
+				\node[font=\bfseries] at (4,2.1) {3) Apr\`es : chaque onde garde sa forme};
+				\draw[->] (0,0) -- (8.5,0) node[right] {$x$};
+				\draw[very thick, red, domain=0:8, samples=200] plot (\x, {g(\x-1.8)});
+				\draw[very thick, blue, domain=0:8, samples=200] plot (\x, {f(\x-6.2)});
+				\draw[->, thick, red] (1.3,0.8) -- (0.3,0.8) node[midway, above] {$g$};
+				\draw[->, thick, blue] (6.7,0.8) -- (7.7,0.8) node[midway, above] {$f$};
+			\end{scope}
+		\end{tikzpicture}
+		\caption{Superposition de deux ondes : $u(x,t)=f(x-ct)+g(x+ct)$.}
+	\end{figure}
+	\newpage
+	\textcolor{red}{\textbf{Remarques :}}
+	
+	Le plupart des temps, on cons\'ed\'ere l'onde plane progressive propage dans un sens, donc on n\'eglige l'un des fonctions ($f(x - ct) = 0$ ou $g(x + ct) = 0$), donc on parle de \textbf{onde plane progressive monochromatique}.
+	
+	Les champs $\E$ et $\B$ sont perpendiculaires au sens de propagation $\vec{e_x}$ (ou $\vec{e_x}$), donc on dit que \textbf{$\E$ et $\B$ sont transrverses \`a une onde plane}.
+	
+	\renewcommand{\tcol}{red!80!black}\titre{Onde Sph\'erique Progressive :}
+	Une onde sph\'erique progressive est une onde sph\'erique s'\'eloigne de sa source \`a tout instant t.
+	
+	$\rightarrow$ Les champs $\E$ et $\B$ ne d\'ependent que de la \textbf{distance} $r = \|\vec{r}\|$.
+	Dans on peut \'ecrire :
+	\[\E = \E(r,t) , \B =\B(r,t) (ou F = F(r,t))\]
+	
+	\begin{figure}[h]
+		\centering
+		\begin{tikzpicture}[>=stealth]
+			% fronts d'onde
+			\draw[very thick, blue] (0,0) circle (1);
+			\draw[thick, blue!70] (0,0) circle (2);
+			\draw[blue!50] (0,0) circle (3);
+			
+			% source
+			\fill[red] (0,0) circle (3pt) node[below=3pt] {$S$};
+			
+			% propagation
+			\foreach \a in {0,90,180,270}
+			\draw[->, very thick, red] (\a:1.1) -- (\a:3.6);
+			
+			% deux points a la meme distance r
+			\coordinate (M) at (45:2);
+			\coordinate (N) at (150:2);
+			\draw[dashed] (0,0) -- (M) node[midway, above left=-2pt] {$r$};
+			\draw[dashed] (0,0) -- (N) node[midway, below left=-2pt] {$r$};
+			\fill (M) circle (2pt) node[above right] {$M_1$};
+			\fill (N) circle (2pt) node[above left] {$M_2$};
+			
+			\node at (0,-4) {$M_1$ et $M_2$ : m\^eme $r$ $\Rightarrow$ m\^eme valeur $F(r,t)$};
+		\end{tikzpicture}
+		\caption{Onde sph\'erique progressive s'\'eloignant de la source $S$.}
+	\end{figure}
+	
+	\newpage
+	\renewcommand{\tcol}{vert}\titre{\'Equation d'onde/\'Equation de Propagation G\'en\'erale d'une Onde Sph\'erique Progressive :}
+	
+	\[\frac{\partial^2}{\partial r^2}(rF) - \frac{1}{c^2}\frac{\partial^2}{\partial t^2}(rF) = 0\]
+	
+	\renewcommand{\tcol}{vert}\titre{Solution G\'en\'erale de l'\'Equation d'onde/\'Equation de Propagation G\'en\'erale d'une Onde Sph\'erique Progressive :}
+	
+	\[F(r, t) = \frac{1}{r}\bigl[f(r - ct) + g(r + ct)\bigr]\]
+	
+	\textcolor{red}{\textbf{Remarque :}}
+	
+	L'intensit\'e de l'onde sph\'erique diminue quand $r$ augmente, c'est-\`a-dire lorsqu'on s'\'eloigne de la source. Loin de la source, dans une petite r\'egion de l'espace, \textbf{on consid\`ere l'onde sph\'erique comme une onde plane progressive}.
+	
+	\begin{figure}[h]
+		\centering
+		\begin{tikzpicture}[>=stealth, scale=0.9]
+			% source
+			\fill[red] (0,0) circle (3pt) node[left] {$S$};
+			
+			% fronts d'onde : l'intensite diminue
+			\foreach \r/\op in {1/100, 2/80, 3/65, 4/50, 5/40, 6/32}
+			\draw[very thick, blue!\op] (-35:\r) arc (-35:35:\r);
+			\draw[->, thick, red] (0,0) -- (7,0) node[right] {$r$};
+			
+			% petite zone loin de la source
+			\draw[thick, dashed] (5.5,-0.6) rectangle (6.5,0.6);
+			
+			% zoom
+			\draw[thick, dashed] (8.3,-1.6) rectangle (11.5,1.6);
+			\draw[dashed, gray] (6.5,0.6) -- (8.3,1.6);
+			\draw[dashed, gray] (6.5,-0.6) -- (8.3,-1.6);
+			\foreach \x in {9,9.9,10.8}
+			\draw[very thick, blue!60] (\x,-1.2) -- (\x,1.2);
+			\draw[->, very thick, red] (9,0) -- (11.2,0) node[above left] {$\vec{e_u}$};
+			
+			\node at (3,-4) {Onde sph\'erique};
+			\node at (9.9,-2.1) {Localement plane};
+		\end{tikzpicture}
+		\caption{Loin de la source, une petite portion du front sph\'erique est quasiment plane.}
+	\end{figure}
 	
 \end{document}
