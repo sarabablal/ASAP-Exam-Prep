@@ -41,3 +41,8 @@ How to answer:
 - Follow the notation in my files. If a figure or text is unclear, ask me. Don't guess.
 - Check signs and units before answering. Test with a special case (e.g. phi = 0). If you're not sure, say so.
 - If I say you're wrong, recheck. Don't just agree with me."
+
+i suggest this exercice (l'un des exercice de session principale 2026 de Pr H.Zidouh) :
+
+<img width="1081" height="628" alt="image" src="https://github.com/user-attachments/assets/93999d2b-18eb-41d0-8db4-1f088f8ef10a" />
+
