@@ -1,5 +1,9 @@
 # Mecanique de Solide :
 
+had readme jm3t fih ga3 videos that wouldnt take too long, and that would really make u focused and understand all u need in 'mecanique de solide' in a good and direct way.
+it's made for last week preparetion, but whenever u got it before would be better.
+focused bach y3awnek tvalider lexam wy3tik ga3 dakchi li khask fhad lmodule. courage.
+
 ## [Projections vectoriels en physique](https://www.youtube.com/watch?v=TMEMggl7ij8) : 
 
 <p align="center">
@@ -9,3 +13,16 @@
 </p>
 
 had lvideo ghay3lemk kifach dir les projections flrepere cartisienne, polaire et cylidrique ft9riban 30 min btari9a mkhtasra wmbaziya 3la les exercices, whoma 3layach kanrkzo bzf flS3 fga3 les modules t9riban, so it's a really importante video.
+
+## [Solide indéformable: cylindre roulant sans glisser](https://www.youtube.com/watch?v=Cs3Z_dMvZvo) : 
+
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=Cs3Z_dMvZvo">
+    <img src="https://img.youtube.com/vi/Cs3Z_dMvZvo/mqdefault.jpg" alt="Solide indéformable: cylindre roulant sans glisser" width="480">
+  </a>
+</p>
+
+fhad lvideo ghatfhem les bases de l'examen, wli howa **condition de roulement sans glissement**, basically kifach njbd les coords dyl ay point, et centre de masse, wt7seb lvitesse dyalhom, w lvitesse angulaires, moment d’inertie et equation de mouvement.
+
+
+#### * btw it's better to really work on an execise after this video, expect it to take too long.
