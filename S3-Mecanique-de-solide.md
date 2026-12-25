@@ -58,7 +58,7 @@ fhad 10 min video u gonna learn theoreme de Huygens which we use bach nl9aw les 
 
 
 > complete the exercise u started
-<img width="893" height="625" alt="image" src="https://github.com/user-attachments/assets/7c932440-89bd-4cb9-963b-dc9b1c2456e4" />
+<img width="952" height="845" alt="image" src="https://github.com/user-attachments/assets/21747fda-49d4-466e-8947-79f4239329f1" />
 
 ## [Exercice1: centre d'inertie d'un demi-disque](https://www.youtube.com/watch?v=fwsBWkDhh2Y) : 
 
