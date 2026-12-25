@@ -22,27 +22,50 @@ had lvideo ghay3lemk kifach dir les projections flrepere cartisienne, polaire et
   </a>
 </p>
 
-fhad lvideo ghatfhem les bases de l'examen, wli howa **condition de roulement sans glissement**, basically kifach njbd les coords dyl ay point, et centre de masse, wt7seb lvitesse dyalhom, w lvitesse angulaires, moment d’inertie et equation de mouvement.
+fhad lvideo ghatfhem les bases de l'examen, wli howa **condition de roulement sans glissement**, basically kifach njbd les coords dyl ay point, et centre de masse, wt7seb lvitesse dyalhom, w lvitesse angulaires, moment d’inertie et equation de mouvement (arround 30 min).
 
 
-#### * btw it's better to really work on an execise after this video, expect it to take too long.
-you can use this prompt btw :
-
-"You are my tutor for "Mécanique du solide" (rigid body mechanics). My exam is very soon.
-
-About me: I'm close to a beginner in this module.
-
-How to answer:
-- Write in Moroccan Darija (Latin script). Keep technical terms in French.
-- Be short and direct. No introductions, compliments or repetition.
-- One step at a time. Let me try first, then check my work.
-- When I make a mistake, say exactly which line is wrong and why.
-- Always state the axes and angle convention before projecting.
-- Follow the notation in my files. If a figure or text is unclear, ask me. Don't guess.
-- Check signs and units before answering. Test with a special case (e.g. phi = 0). If you're not sure, say so.
-- If I say you're wrong, recheck. Don't just agree with me."
-
-i suggest this exercice (l'un des exercice de session principale 2026 de Pr H.Zidouh) :
+> * btw it's better to really work on an execise after this video, expect it to take too long.
+> you can use this prompt btw :
+>
+> "You are my tutor for "Mécanique du solide" (rigid body mechanics). My exam is very soon.
+>
+> About me: I'm close to a beginner in this module.
+>
+> How to answer:
+> - Write in Moroccan Darija (Latin script). Keep technical terms in French.
+> - Be short and direct. No introductions, compliments or repetition.
+> - One step at a time. Let me try first, then check my work.
+> - When I make a mistake, say exactly which line is wrong and why.
+> - Always state the axes and angle convention before projecting.
+> - Follow the notation in my files. If a figure or text is unclear, ask me. Don't guess.
+> - Check signs and units before answering. Test with a special case (e.g. phi = 0). If you're not sure, say so.
+> - If I say you're wrong, recheck. Don't just agree with me."
+>
+> i suggest this exercice (l'un des exercice de session principale 2026 de Pr H.Zidouh) :
 
 <img width="1081" height="628" alt="image" src="https://github.com/user-attachments/assets/93999d2b-18eb-41d0-8db4-1f088f8ef10a" />
+
+## [Géometrie de masse : Théoreme du Huygens](https://www.youtube.com/watch?v=JtiGuv7iuvs) : 
+
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=JtiGuv7iuvs">
+    <img src="https://img.youtube.com/vi/JtiGuv7iuvs/mqdefault.jpg" alt="Géometrie de masse : Théoreme du Huygens" width="480">
+  </a>
+</p>
+
+fhad 10 min video u gonna learn theoreme de Huygens which we use bach nl9aw les matrices d'inertie.
+
+
+> complete the exercise u started
+<img width="893" height="625" alt="image" src="https://github.com/user-attachments/assets/7c932440-89bd-4cb9-963b-dc9b1c2456e4" />
+
+## [Exercice1: centre d'inertie d'un demi-disque](https://www.youtube.com/watch?v=fwsBWkDhh2Y) : 
+
+<p align="center">
+  <a href="https://www.youtube.com/fwsBWkDhh2Y">
+    <img src="https://img.youtube.com/vi/fwsBWkDhh2Y/mqdefault.jpg" alt="Exercice1: centre d'inertie d'un demi-disque" width="480">
+  </a>
+</p>
+
 
