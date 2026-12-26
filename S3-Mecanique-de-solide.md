@@ -104,10 +104,3 @@ les moments d'inertie, volumes, and surfaces u need to memorize :
 
 n'oublier pas le signe moins si G situe dans le sens oppose
 
-## [SIMPLIFICATION DES MATRICES D'INERTIE](https://www.youtube.com/watch?v=Y60qHtO2SlI) : 
-
-<p align="center">
-  <a href="https://www.youtube.com/Y60qHtO2SlI">
-    <img src="https://img.youtube.com/vi/Y60qHtO2SlI/mqdefault.jpg" alt="SIMPLIFICATION DES MATRICES D'INERTIE" width="480">
-  </a>
-</p>
