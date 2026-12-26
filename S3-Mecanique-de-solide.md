@@ -69,3 +69,45 @@ fhad 10 min video u gonna learn theoreme de Huygens which we use bach nl9aw les 
 </p>
 
 
+## [Exercice 5 : centre d'inertie de demi-sphère liée à un cone](https://www.youtube.com/watch?v=4FO2ppE5UY0) : 
+
+<p align="center">
+  <a href="https://www.youtube.com/4FO2ppE5UY0">
+    <img src="https://img.youtube.com/vi/4FO2ppE5UY0/mqdefault.jpg" alt="Exercice 5 : centre d'inertie de demi-sphère liée à un cone" width="480">
+  </a>
+</p>
+
+les moments d'inertie, volumes, and surfaces u need to memorize :
+
+### Moments d'inertie
+
+| Solide (masse m) | Axe | Moment d'inertie |
+|---|---|---|
+| Tige de longueur l | Perpendiculaire à la tige, passant par G | ml²/12 |
+| Cerceau de rayon R | Perpendiculaire au plan, passant par le centre | mR² |
+| Cylindre plein de rayon R | Axe de révolution | mR²/2 |
+| Demi-sphère pleine de rayon R | Ox, Oy ou Oz (O : centre de la base) | (2/5)mR² |
+
+### Volumes et centres d'inertie
+
+| Solide | Volume | Distance de G à la base |
+|---|---|---|
+| Cylindre de rayon R et de hauteur H | πR²H | H/2 |
+| Demi-sphère de rayon R | (2/3)πR³ | 3R/8 |
+
+### Surfaces et centres d'inertie
+
+| Plaque | Surface | Distance de G à la base |
+|---|---|---|
+| Triangle isocèle (base 2R, hauteur h) | Rh | h/3 |
+| Demi-disque de rayon R | πR²/2 | 4R/(3π) |
+
+n'oublier pas le signe moins si G situe dans le sens oppose
+
+## [SIMPLIFICATION DES MATRICES D'INERTIE](https://www.youtube.com/watch?v=Y60qHtO2SlI) : 
+
+<p align="center">
+  <a href="https://www.youtube.com/Y60qHtO2SlI">
+    <img src="https://img.youtube.com/vi/Y60qHtO2SlI/mqdefault.jpg" alt="SIMPLIFICATION DES MATRICES D'INERTIE" width="480">
+  </a>
+</p>
