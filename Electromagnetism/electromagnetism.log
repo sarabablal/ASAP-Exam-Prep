@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.11.12)  22 DEC 2026 14:52
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.11.12)  24 DEC 2026 16:49
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -549,7 +549,13 @@ LaTeX Font Info:    Trying to load font information for U+esint on input line 1
 
 (/usr/share/texlive/texmf-dist/tex/latex/esint/uesint.fd
 File: uesint.fd 
-))
+)
+Overfull \hbox (15.59824pt too wide) in paragraph at lines 24--24
+ [][] \T1/cmr/m/n/10.95 So-lu-tion Générale de l'Équation d'onde/Équation de Pr
+op-a-ga-tion Générale d'une Onde Sphérique 
+ []
+
+)
 \tf@toc=\write4
 \openout4 = `electromagnetism.toc'.
 
@@ -564,11 +570,26 @@ Underfull \hbox (badness 5388) in paragraph at lines 105--107
  []
 
 [2] [3] [4] [5] [6] [7] [8] [9]
-Underfull \hbox (badness 10000) in paragraph at lines 426--430
+Underfull \hbox (badness 10000) in paragraph at lines 428--432
 
  []
 
-[10] [11] (./electromagnetism.aux)
+[10] [11]
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+[12]
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+[13]
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+[14] [15] [16] (./electromagnetism.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -580,13 +601,13 @@ LaTeX Font Warning: Size substitutions with differences
 
  ) 
 Here is how much of TeX's memory you used:
- 14737 strings out of 469485
- 290538 string characters out of 5468802
- 678690 words of memory out of 5000000
- 43144 multiletter control sequences out of 15000+600000
+ 16681 strings out of 469485
+ 330763 string characters out of 5468802
+ 727629 words of memory out of 5000000
+ 45088 multiletter control sequences out of 15000+600000
  644080 words of font info for 82 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 102i,12n,107p,514b,725s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 102i,12n,107p,514b,854s stack positions out of 10000i,1000n,20000p,200000b,200000s
  </home/sarab/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ecti1095.600
 pk> </home/sarab/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm0800.60
 0pk> </home/sarab/.texlive2025/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1095.6
@@ -608,10 +629,10 @@ nts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/ty
 pe1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/pub
 lic/esint-type1/esint10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/a
 msfonts/symbols/msam10.pfb>
-Output written on electromagnetism.pdf (12 pages, 232439 bytes).
+Output written on electromagnetism.pdf (17 pages, 271877 bytes).
 PDF statistics:
- 400 PDF objects out of 1000 (max. 8388607)
- 104 compressed objects within 2 object streams
+ 426 PDF objects out of 1000 (max. 8388607)
+ 115 compressed objects within 2 object streams
  0 named destinations out of 1000 (max. 500000)
  13 words of extra memory for PDF output out of 10000 (max. 10000000)
 

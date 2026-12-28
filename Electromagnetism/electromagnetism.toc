@@ -15,3 +15,13 @@
 \contentsline {subsection}{Vecteur de Poynting et transport d'\'energie :}{9}{}%
 \contentsline {subsection}{Th\'eor\`eme de Poynting :}{10}{}%
 \contentsline {subsection}{D\'emonstration Theor\'{e}me de Poynting :}{10}{}%
+\contentsline {subsection}{Onde Plane Progressive :}{11}{}%
+\contentsline {subsection}{\'Equation d'onde / \'Equation de Propagation G\'en\'erale d'une Onde Plane Progressive :}{12}{}%
+\contentsline {subsection}{Solution G\'en\'erale de l'\'Equation d'onde / \'Equation de Propagation d'une Onde Plane Progressive :}{12}{}%
+\contentsline {subsection}{Structure de l'Onde Plane Progressive dans le vide :}{13}{}%
+\contentsline {subsection}{Onde Sph\'erique Progressive :}{13}{}%
+\contentsline {subsection}{\'Equation d'onde/\'Equation de Propagation G\'en\'erale d'une Onde Sph\'erique Progressive :}{14}{}%
+\contentsline {subsection}{Solution G\'en\'erale de l'\'Equation d'onde/\'Equation de Propagation G\'en\'erale d'une Onde Sph\'erique Progressive :}{14}{}%
+\contentsline {subsection}{Onde Plane Progressive Monochromatique / Harmonique :}{15}{}%
+\contentsline {subsection}{Notation Complexe :}{15}{}%
+\contentsline {subsection}{Cons\'equences de la Notation Complexe :}{16}{}%
