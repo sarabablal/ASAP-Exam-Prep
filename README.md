@@ -10,7 +10,7 @@ Readme's contains straight videos with notes all in Moroccan, that would help yo
 ## how to use it?
 1. Khtar l module dyalk.
 2. Tferrej f l video dyal l partie li khassak.
-3. Qra l notes.
+3. 9ra l notes.
 4. 7ell exercice b yeddik bla correction.
 
 ## Modules
