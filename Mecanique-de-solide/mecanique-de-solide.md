@@ -106,4 +106,9 @@ n'oublier pas le signe moins si G situe dans le sens oppose
 
 
 
-📄 **[Download Examens Principale & Rattrapage 2026 Pr.H.Zidouh (PDF)](./Mecanique-de-solide/examens_meca_solide.pdf)**
+ ### Download Examens Principale & Rattrapage 2026 Pr.H.Zidouh :
+
+<a href="./Mecanique-de-solide/examens_meca_solide.pdf">
+  <img src="./assets/pdf-button.svg" alt="View & Download PDF" height="44" />
+</a>
+
