@@ -102,7 +102,7 @@ les moments d'inertie, volumes, and surfaces u need to memorize :
 | Triangle isocèle (base 2R, hauteur h) | Rh | h/3 |
 | Demi-disque de rayon R | πR²/2 | 4R/(3π) |
 
-n'oublier pas le signe moins si G situe dans le sens oppose
+n'oublier pas le signe moins, si G situe dans le sens oppose
 
 
 
