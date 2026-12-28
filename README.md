@@ -15,7 +15,8 @@ Readme's contains straight videos with notes all in Moroccan, that would help yo
 
 ## Modules
 - mecanique du solide
+- electromagnetisme
 
 ---
 
-**Still working on it, ba9i khesni nzid some parts f mecanique de solide**
+**Still working on it, ba9i khesni nzid some parts f mecanique de solide, and electromagetisme**
