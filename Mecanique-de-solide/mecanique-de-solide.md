@@ -1,7 +1,7 @@
 # Mecanique de Solide :
 
-had readme jm3t fih ga3 videos that wouldnt take too long, and that would really make u focused and understand all u need in 'mecanique de solide' in a good and direct way.
-it's made for last week preparetion, but whenever u got it before would be better.
+had readme jm3t fih ga3 videos that would'nt take too long, and that would really make you focused and understand all you need in 'mecanique de solide' in a good and direct way.
+it's made for last week preparetion, but whenever you got it before would be better.
 focused bach y3awnek tvalider lexam wy3tik ga3 dakchi li khask fhad lmodule. courage.
 
 ## [Projections vectoriels en physique](https://www.youtube.com/watch?v=TMEMggl7ij8) : 
@@ -104,3 +104,6 @@ les moments d'inertie, volumes, and surfaces u need to memorize :
 
 n'oublier pas le signe moins si G situe dans le sens oppose
 
+
+
+📄 **[Download Examens Principale & Rattrapage 2026 Pr.H.Zidouh (PDF)](./Mecanique-de-solide/examens_meca_solide.pdf)**
