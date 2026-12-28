@@ -1,0 +1,743 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2cm]{geometry}
+\usepackage{amsmath,amssymb,xcolor,tikz}
+\IfFileExists{esint.sty}{\usepackage{esint}}{\providecommand{\oiint}{\mathop{{\int\!\!\!\!\int}\mkern-21mu\bigcirc}}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\definecolor{vert}{RGB}{0,120,80}
+\definecolor{bleu}{RGB}{0,0,0}
+\AtBeginDocument{\color{bleu}}
+\newcommand{\tcol}{bleu}
+\newcommand{\E}{\vec{E}}
+\newcommand{\B}{\vec{B}}
+\newcommand{\A}{\vec{A}}
+\renewcommand{\j}{\vec{j}}
+\newcommand{\n}{\vec{\nabla}}
+\newcommand{\dS}{\mathrm{d}\vec{S}}
+\newcommand{\dl}{\mathrm{d}\vec{\ell}}
+\newcommand{\dd}[2]{\dfrac{\partial #1}{\partial #2}}
+\newcommand{\Pv}{\vec{\Pi}}
+\newcommand{\titre}[1]{\subsection*{\textcolor{\tcol}{#1}}\addcontentsline{toc}{subsection}{#1}}
+\newcommand{\demo}[1]{\subsubsection*{\textcolor{vert}{$\rightarrow$ #1}}}
+
+\newcommand{\grand}[1]{\subsection*{\textcolor{red!80!black}{#1}}\addcontentsline{toc}{subsection}{#1}}
+\newcommand{\petit}[1]{\subsubsection*{\textcolor{vert}{#1}}\addcontentsline{toc}{subsubsection}{#1}}
+\begin{document}
+	\color{bleu}
+	\begin{titlepage}
+		\centering
+		\vspace*{3cm}
+		{\color{black}\rule{\textwidth}{2pt}}\\[1cm]
+		{\fontsize{34}{40}\selectfont\bfseries \'Electromagn\'etisme}\\[0.5cm]
+		{\large Notes de Cours d'\'electromagn\'etisme }\\[0.8cm]
+		{\color{black}\rule{\textwidth}{2pt}}\\[2cm]
+		
+		\vfill
+		{\Large Sara Bablal}\\[0.3cm]
+		{\large TC Physique (S3)}\\[0.3cm]
+		
+		2026 - 2027
+	\end{titlepage}
+	\renewcommand{\contentsname}{Sommaire}
+	\tableofcontents
+	\newpage
+	
+	
+	\newpage
+	\renewcommand{\tcol}{red!80!black}\titre{Avant de Commencer}
+	Ce primer suit un seul fil : les \textbf{sources} $(\rho,\j)$ cr\'eent les \textbf{champs} $(\E,\B)$, les champs se propagent en \textbf{ondes}, et les ondes transportent de l'\textbf{\'energie}.
+	
+	\textbf{Les trois op\'erateurs \`a conna\^{\i}tre :}
+	\begin{itemize}
+		\item Divergence $\n\cdot\vec f$ : mesure ce qui sort d'un point (source ou puits).
+		\item Rotationnel $\n\wedge\vec f$ : mesure comment le champ tourne autour d'un point.
+		\item Gradient $\n V$ : indique la direction o\`u $V$ augmente le plus vite.
+	\end{itemize}
+	
+	\textbf{Explications des Grandeurs :}
+	\begin{itemize}
+		\item[$\E$ :] l'influence exerc\'ee par les charges sur l'espace environnant.
+		\item[$\B$ :] l'influence des courants \'electriques et des champs \'electriques variables dans le temps.
+		\item[$\rho$ :] la densit\'e volumique d\'ecrit la mani\`ere dont la charge \'electrique est r\'epartie dans l'espace.
+		\item[$\j$ :] la densit\'e de courant d\'ecrit le flux local de charges \'electriques en mvt.
+		
+	\end{itemize}
+	
+	\textbf{\'Equations de continuit\'e : \underline{conservation de la charge}.}
+	
+	La charge \'electrique se d\'eplace d'une r\'egion \`a une autre et on peut exprimer cette loi par l'eq de continuit\'e :
+	\[ \n\cdot\j+\dd{\rho}{t}=0 \]
+	
+	\renewcommand{\tcol}{red!80!black}\titre{\'Equations g\'en\'erales de Maxwell :}
+	\begin{center}
+		\begin{tikzpicture}[>=stealth]
+			\node[draw,thick,align=center,inner sep=8pt] (c) {d\'ecrit les comportements\\des charges};
+			\node (l) at (-4.5,1.3) {Forme locale};
+			\node (i) at (4.5,1.3) {Forme int\'egrale};
+			\node[align=center] (p) at (-4.5,-1.4) {en chaque point\\d'espace};
+			\node[align=center] (v) at (4.5,-1.4) {sur une surface\\ou sur un volume};
+			\draw[->] (l)--(c); \draw[->] (i)--(c); \draw[->] (c)--(p); \draw[->] (c)--(v);
+		\end{tikzpicture}
+	\end{center}
+	
+	\petit{Th\'eor\`eme de divergence (Green--Ostrogradsky)}
+	\[ \iint_S \n\cdot\vec{f}\,\dS=\oint_C \vec{f}\,\mathrm{d}S \]
+	\petit{Th\'eor\`eme de Stokes}
+	\[ \iint_S (\n\wedge\vec{f})\,\dS=\oint_C \vec{f}\cdot\dl \]
+	
+	% ---------------- Maxwell-Gauss
+	\renewcommand{\tcol}{vert}\titre{Loi de Maxwell--Gauss :}
+	\textbf{Forme locale :} $\displaystyle\n\cdot\E=\frac{\rho}{\varepsilon_0}$\quad \textcolor{blue}{Les charges \'electriques sont les sources fondamentales du champ \'electrique.}
+	
+	\begin{minipage}[t]{0.31\textwidth}
+		$\boldsymbol{\rho>0}$\\
+		Les lignes de $\E$ \underline{\'emergent} de la charge et se propagent vers l'ext\'erieur.
+		\begin{center}
+			\begin{tikzpicture}
+				\foreach \a in {0,60,...,300} \draw[->] (\a:0.25)--(\a:0.9);
+				\filldraw[fill=red!60] (0,0) circle (0.2) node{$+$};
+			\end{tikzpicture}\\ \textcolor{bleu}{source}
+		\end{center}
+	\end{minipage}\hfill
+	\begin{minipage}[t]{0.33\textwidth}
+		$\boldsymbol{\rho=0}$\\
+		$\E$ n'est ni cr\'e\'e ni d\'etruit dans cette r\'egion, alors que \underline{$\E$ traverse l'espace} donc $\E$ est \`a \textcolor{bleu}{flux conservatif}.
+		\[\n\cdot\E=0\]
+	\end{minipage}\hfill
+	\begin{minipage}[t]{0.31\textwidth}
+		$\boldsymbol{\rho<0}$\\
+		Les lignes de $\E$ convergent vers la charge.
+		\begin{center}
+			\begin{tikzpicture}
+				\foreach \a in {0,60,...,300} \draw[->] (\a:0.9)--(\a:0.25);
+				\filldraw[fill=red!60] (0,0) circle (0.2) node{$-$};
+			\end{tikzpicture}\\ \textcolor{bleu}{puits}
+		\end{center}
+	\end{minipage}
+	
+	\textbf{Forme int\'egrale :} $\displaystyle\oiint_S\E\cdot\dS=\frac{Q_{int}}{\varepsilon_0}$
+	
+	\textcolor{blue}{Le flux total du $\E$ \`a travers une surface ferm\'ee est proportionnel \`a la charge continue dans cette surface.}
+	
+	\begin{minipage}[t]{0.47\textwidth}\centering
+		si les charges ne sont \underline{pas} continues\\$\downarrow$\\flux est nul\\$\downarrow$\\on utilise la forme locale
+	\end{minipage}\hfill
+	\begin{minipage}[t]{0.47\textwidth}\centering
+		si les charges \underline{sont} continues\\$\downarrow$\\flux n'est \underline{pas nul}\\$\downarrow$\\on utilise la forme int\'egrale
+	\end{minipage}
+	
+	% ---------------- Maxwell-Thomson
+	\renewcommand{\tcol}{vert}\titre{Loi de Maxwell--Thomson}
+	\textbf{Forme locale :} $\n\cdot\B=0$ \quad \textcolor{blue}{$\B$ ne poss\`ede \underline{aucune} source ponctuelle.}
+	
+	$\rightarrow$ $\B$ n'a pas un monop\^ole magn\'etique comme $\E$, il a un \underline{dip\^ole magn\'etique} (Nord et Sud). Le $\B$ est \underline{sol\'eno\"{\i}dal}.
+	
+	$\rightarrow$Si $\B$ admet un monop\^ole : $\n\cdot\B=\mu_0\rho_m$
+	
+	\begin{itemize}
+		\item[$\hookrightarrow$] $\mu_0$ est la perm\'eabilit\'e du vide, mesure la capacit\'e \`a propager $\B$ dans le vide.
+		
+		\item[$\hookrightarrow$] $\varepsilon_0$ est permittivit\'e du vide, mesure la capacit\'e \`a propager $\E$ dans le vide.
+		
+		\item[$\hookrightarrow$] $\j$ est la densit\'e de courant, mesure le flux (mvt) des charges \'electriques \`a travers une surface donn\'ee au cours du temps.
+	\end{itemize}
+	
+	\textbf{Forme int\'egrale :} $\displaystyle\oiint_S\B\cdot\dS=0$ \quad Le flux total du $\B$ \`a travers toute surface ferm\'ee est tjrs \underline{nul}.
+	
+	$\rightarrow$ D'apr\`es cette loi de M--T, on a trouv\'e le vecteur potentiel magn\'etique \underline{$\A$}.
+	\[ \n\cdot\B=0 \iff \n\cdot(\n\wedge\A)=0 \iff \boxed{\B=\n\wedge\A} \]
+	
+	\textcolor{vert}{\textbf{R\^ole de vecteur potentiel $\A$ :}} $\A$ est un outil math\'ematique fondamental ;
+	\begin{itemize}
+		\item[$\hookrightarrow$] il permet de \underline{simplifier la r\'esolution des \'eq. de M}
+		\item[$\hookrightarrow$] il est utilis\'e dans la \underline{th\'eorie des ondes \'electromagn\'etiques}
+		\item[$\hookrightarrow$] il joue un r\^ole central dans l'\underline{\'electrodynamique quantique}
+	\end{itemize}
+	
+	% ---------------- Faraday
+	\renewcommand{\tcol}{vert}\titre{Loi de Maxwell--Faraday :}
+	\textbf{Forme locale :} $\displaystyle\n\wedge\E=-\dd{\B}{t}$
+	
+	La variation temporelle de $\B$ cr\'ee un champ \'electrique appel\'e champ \'electrique \underline{induit} (avec la cr\'eation d'un courant induit).
+	
+	\textbf{$\rightarrow$ Loi de Lenz (Pourquoi le moins ?) :} Ce signe est essentiel pour la stabilit\'e de l'univers et l'existence d'ondes stables, et pour respecter la conservation des charges.
+	
+	\textbf{$\rightarrow$ Loi de Faraday} permet le transport efficace de l'\'electricit\'e sur de longues distances.
+	
+	\textbf{Forme int\'egrale :}
+	\[ \oint_C\E\cdot\dl=-\frac{d}{dt}\iint_S\B\cdot\dS \]
+	La circulation du champ \'electrique correspond \`a la \underline{force \'electromotrice induite} $(e)$.
+	
+	\fbox{\parbox{0.9\textwidth}{La force motrice induite dans un circuit est \'egale \`a l'oppos\'e de la variation temporelle du flux magn\'etique traversant ce circuit.}}
+	\[ \begin{cases} e=\oint_C\E\cdot\dl\\[4pt] \Phi=\iint_S\B\cdot\dS\end{cases}\qquad\boxed{e=-\frac{d}{dt}\Phi} \]
+	
+	% ---------------- Ampere
+	\renewcommand{\tcol}{vert}\titre{Loi de Maxwell--Amp\`ere :}
+	\textbf{Forme locale :}
+	\[ \n\wedge\B=\underbrace{\mu_0\j}_{\text{courant de conduction}}+\underbrace{\mu_0\varepsilon_0\dd{\E}{t}}_{\text{courant de d\'eplacement}} \]
+	Cette loi indique que le \underline{champ magn\'etique} peut \^etre g\'en\'er\'e par :
+	
+	\textcolor{bleu}{$\rightarrow$ Courant de conduction :} d\'ecrit le ph\'enom\`ene dont lequel les charges \'electriques en mvt dans un conducteur produisent un champ magn\'etique.
+	
+	\textcolor{bleu}{$\rightarrow$ Courant de d\'eplacement :} d\'ecrit le ph\'enom\`ene dont lequel le champ \'electrique variable dans le temps peut produire un champ \underline{\'electrique}, m\^eme en absence de mvt des charges.
+	
+	Ce qui explique l'\underline{existence des ondes magn\'etiques} \underline{dans le vide}.
+	
+	\textbf{Forme int\'egrale :}
+	\[ \oint_C\B\cdot\dl=\mu_0 I_{\text{enlac\'e}}+\mu_0\varepsilon_0\frac{d\Phi_E}{dt},\qquad \textcolor{bleu}{\Phi_E=\iint_S\E\cdot\dS} \]
+	
+	% ---------------- Vide
+	\renewcommand{\tcol}{red!80!black}\titre{\'Equations de Maxwell dans le vide}
+	Dans le vide, veut dire qu'il n'y a rien ; donc $\rho=0$.
+	
+	Puisque \textcolor{blue}{$\rho=0$} ; il n'y a pas de flux de champ magn\'etique $\iff$\textcolor{blue}{$\j=\vec0$} \quad \fbox{pas de $\E$}
+	\[ \boxed{\rho=0\quad\text{et}\quad\j=\vec0} \]
+	
+	\textcolor{vert}{\textbf{Loi de Maxwell--Gauss}}
+	\textbf{Forme locale :} $\n\cdot\E=0$ \hfill \textbf{Forme int\'egrale :} $\oiint_S\E\cdot\dS=0$
+	
+	\textcolor{blue}{Le flux de $\E$ est nul, car il ne poss\`ede aucune source locale en absence des charges.}
+	
+	\textcolor{vert}{\textbf{Loi de Maxwell--Thomson}}
+	\textbf{Forme locale :} $\n\cdot\B=0$ \hfill \textbf{Forme int\'egrale :} $\oiint_S\B\cdot\dS=0$
+	
+	\textcolor{blue}{Le flux de $\B$ est nul, car les lignes de $\B$ sont tjrs ferm\'ees en absence de monop\^oles magn\'etiques.}
+	
+	\textcolor{vert}{\textbf{Loi de Maxwell--Faraday}}
+	\textbf{Forme locale :} $\n\wedge\E=-\dd{\B}{t}$ \hfill \textbf{Forme int\'egrale :} $\oint_C\E\cdot\dl=-\dfrac{d}{dt}\iint_S\B\cdot\dS$
+	
+	\textcolor{blue}{Le ph\'enom\`ene d'\underline{induction \'electromagn\'etique} se produit dans le vide.} 
+	
+	\textcolor{vert}{\textbf{Loi de Maxwell--Amp\`ere}}
+	\textbf{Forme locale :} $\n\wedge\B=\mu_0\varepsilon_0\dd{\E}{t}$ \hfill \textbf{Forme int\'egrale :} $\oint_C\B\cdot\dl=\mu_0\varepsilon_0\dfrac{d}{dt}\iint_S\E\cdot\dS$
+	
+	\textcolor{blue}{La variation en $\E$ cr\'ee/produit un $\B$ ; m\^eme en absence de courant \'electrique.}
+	
+	{ Au fait : \'equation de Maxwell--Faraday et l'\'equation de Maxwell--Amp\`ere d\'ecrivent \\ \underline{l'\'equation de propagation d'onde \'electromagn\'etique}
+		\[
+		\begin{cases}\n\wedge\E=-\dd{\B}{t}\\[6pt]\n\wedge\B=\mu_0\varepsilon_0\dd{\E}{t}\end{cases}
+		\qquad
+		\begin{cases}\oint_C\E\cdot\dl=-\frac{d}{dt}\iint_S\B\cdot\dS\\[6pt]\oint_C\B\cdot\dl=\mu_0\varepsilon_0\frac{d}{dt}\iint_S\E\cdot\dS\end{cases}
+		\]}
+	
+	% ---------------- Potentiels 
+	\renewcommand{\tcol}{red!80!black}\titre{Potentiels \'electromagn\'etiques et potentiels retard\'es :}
+	Champs \'electriques proviennent de deux sources :
+	
+	\textcolor{blue}{1. Distribution de charges $\Rightarrow$ l'existence des charges}
+	
+	$\hookrightarrow$ quand les charges existent, elles cr\'eent une ``contribution \'electrostatique'' qui cr\'ee un \underline{potentiel $(V)$} de toutes les charges $(\nabla V)$, puisque les charges se stabilisent \`a leur potentiel le plus bas, alors \fbox{$\E=-\n V$}
+	
+	\textcolor{blue}{2. Variation temporelle du champ magn\'etique $\Rightarrow$ Induction, contribution induite}
+	\[ \E=\dd{\A}{t}\qquad\qquad\boxed{\E=-\n V-\dd{\A}{t}} \]
+	\[ \n\wedge\E=-\underbrace{\n\wedge(\n V)}_{0}-\dd{(\n\wedge\A)}{t} \]
+	\[ \n\wedge\E=-\frac{\partial}{\partial t}(\n\wedge\A) \]
+	\[ \boxed{\n\wedge\E=-\frac{\partial}{\partial t}\B}\quad\text{MF} \]
+	Dans un r\'egime stationnaire $\Rightarrow\dfrac{\partial}{\partial t}=0$
+	\[ \E=-\n V\iff\n\wedge\E=0 \]
+	
+	\textcolor{vert}{\textbf{Jauge de Lorentz.}} Dans un MLHI :
+	\[ \n\cdot\A+\frac{1}{c^2}\dd{V}{t}=0\quad\text{avec}\quad c=\frac{1}{\sqrt{\varepsilon_0\mu_0}} \]
+	$\hookrightarrow$ pour le potentiel scalaire $V$ (\'equation diff\'errencielle de 2\`eme degr\'ee) :
+	\[ \Delta V-\frac{1}{c^2}\frac{\partial^2V}{\partial t^2}=-\frac{\rho}{\varepsilon_0}\qquad\Big(\Box V=-\frac{\rho}{\varepsilon_0}\Big)\quad\text{d'Alembertien de }V \]
+	$\hookrightarrow$ pour le potentiel vecteur $\A$ (\'equation diff\'errencielle de 2\`eme degr\'ee) :
+	\[ \Delta\A-\frac{1}{c^2}\frac{\partial^2\A}{\partial t^2}=-\mu_0\j\qquad(\Box\A=-\mu_0\j)\quad\text{appel\'e : d'Alembertien de }\A \]
+	\textcolor{vert}{\textbf{Solutions :}}
+	\[ V(\vec r,t)=\frac{1}{4\pi\varepsilon_0}\iiint\frac{\rho(\vec r\,',t_{ret})}{|\vec r-\vec r\,'|}\,d\tau' \]
+	\[ \A(\vec r,t)=\frac{\mu_0}{4\pi}\iiint\frac{\j(\vec r\,',t_{ret})}{|\vec r-\vec r\,'|}\,d\tau' \qquad t_{ret}=t-\frac{|\vec r-\vec r\,'|}{c} \]
+	
+	\textcolor{vert}{\textbf{Interpr\'etation physique de ces solutions :}}
+	
+	$\rightarrow$ \textbf{Temps de propagation :} $t_{ret}=t-\dfrac{|\vec r-\vec r\,'|}{c}$
+	
+	\begin{center}
+		\begin{tikzpicture}
+			\draw[->] (0,0) node[above]{$\vec r\,'\ (t=t_{ret})$} -- (5,0) node[above]{$\vec r\ (t=t)$};
+			\node[below] at (2.5,0) {$|\vec r-\vec r\,'|=$ distance $(d)$};
+		\end{tikzpicture}
+	\end{center}
+	$c=$ vitesse $(v)$, \quad $\dfrac{d}{v}=t$
+	
+	$t_{ret}=\underbrace{t}_{\text{maintenant}}-\,t'$ \quad ($t'$ : temps mis pour parcourir cette distance)
+	
+	$\hookrightarrow$ l'\'etat des potentiels en un point $\vec r$ \`a $t$ d\'epend des sources \`a l'instant ant\'erieur $t_{ret}$.
+	
+	$\rightarrow$ \textbf{Causalit\'e :}
+	\begin{center}
+		\begin{tikzpicture}
+			\draw[->] (0,0)--(5,0); \draw (1.5,0.15)--(1.5,-0.15) node[below]{$t_{ret}$ (cause)}; \node[below] at (4.7,0) {$t$ (resultat)};
+		\end{tikzpicture}
+	\end{center}
+	Si $t_{ret}$ n'existait pas, $t$ n'existerait pas non plus.
+	
+	L'effet (le champ) suit tjrs la cause (la source) apr\`es un \underline{temps bien pr\'ecis} (d\'elai fini, synonyme).
+	
+	\textbf{Lien avec le r\'egime permanent :} si les sources ne d\'ependent pas du temps $\big(\frac{d}{dt}=0\big)$, alors
+	\[ \begin{cases} V(\vec r)=\dfrac{1}{4\pi\varepsilon_0}\displaystyle\iiint\frac{\rho(\vec r\,')}{|\vec r-\vec r\,'|}\,d\tau'\\[10pt] \A(\vec r)=\dfrac{\mu_0}{4\pi}\displaystyle\iiint\frac{\j(\vec r\,')}{|\vec r-\vec r\,'|}\,d\tau' \end{cases} \]
+	
+	% ---------------- MHTI
+	\renewcommand{\tcol}{red!80!black}\titre{MHTI :}
+	\begin{itemize}
+		\item[$\rightarrow$] \textbf{Transparent :} laisse passer l'onde sans la bloquer
+		\item[$\rightarrow$] \textbf{Homog\`ene :} il est identique partout.
+		\item[$\rightarrow$] \textbf{Isotrope} (isentrope) \textbf{:} il r\'eagit de la m\^eme fa\c{c}on dans toutes les directions.
+		\item[$\rightarrow$] \textbf{Dispersif :} le milieu dont la vitesse d\'epend de la fr\'equence (c'est pour \c{c}a que les diff\'erentes couleurs se s\'eparent en passant \`a travers (comme le prisme)).
+	\end{itemize}
+	
+	% ---------------- Ondes
+	\renewcommand{\tcol}{red!80!black}\titre{Onde \'Electromagn\'etique (OEM)}
+	\textcolor{blue}{$\rightarrow$ Vitesse de propagation dans MHTI} : elle n'est pas $c=3\cdot10^8$, elle est $v_\varphi$ (vitesse de phase)
+	\[ \boxed{v_\varphi=\frac{c}{n}}\qquad c=\frac{1}{\sqrt{\varepsilon_0\mu_0}}=3\cdot10^8,\quad n:\text{ indice de r\'efraction }(n>1) \]
+	
+	\textcolor{blue}{$\rightarrow$ Dans le mod\`ele ondulatoire}, une onde \'electromagn\'etique est d\'efinie comme une perturbation continue, constitu\'ee par l'oscillation coupl\'ee d'un $\E$ et d'un $\B$ qui se propagent dans l'espace.
+	\textcolor{blue}{$\hookrightarrow$ le Mod\'ele Ondulatoire explique la propagation}
+	
+	\textcolor{blue}{$\rightarrow$ Dans le mod\`ele corpusculaire}, OEM est d\'ecrit comme un flux discontinu des photons, qui \'echangent de l'\'energie de mani\`ere discr\`ete avec la mati\`ere.
+	\textcolor{blue}{$\hookrightarrow$ le Mod\'ele Corpusculaire explique l'effet photo\'electrique, l'absorption et l'\'emission d'\'energie par quanta} (\textit{quanta / quantum} : la plus petite quantit\'e indivisible d'une grandeur physique.).
+	
+	\textcolor{blue}{$\Rightarrow$ Mod\`ele ondulatoire + Mod\`ele corpusculaire = \underline{Dualit\'e onde-corpuscule}}
+	
+	$*$ Le photon est le quantum d'\'energie de la lumi\`ere. Il n'a pas de masse, se d\'eplace \`a la vitesse maximale et transporte l'\'energie de l'onde $E=h\nu$ et une quantit\'e de mvt $p=\dfrac{h}{\lambda}$.
+	
+	\textcolor{vert}{\textbf{\underline{Front d'onde} :}} la forme que prend l'onde \`a un instant donn\'e pendant sa propagation.\\
+	$\hookrightarrow$ a deux types (structures) :
+	
+	$\rightarrow$ \textbf{Onde Sph\'erique :} les fronts d'ondes sont des sph\`eres concentriques centr\'ees sur la source (comme l'eau).
+	
+	$\rightarrow$ \textbf{Onde plane :} les fronts d'onde sont des plans parall\`eles entre eux.
+	
+	\begin{center}
+		\begin{tikzpicture}
+			\foreach \r in {0.3,0.6,0.9,1.2} \draw (0,0) circle (\r);
+			\fill (0,0) circle (2pt);
+			\node[below] at (0,-1.3) {Onde sph\'erique};
+			\foreach \x in {0,0.6,1.2,1.8} \draw (3.5+\x,-0.8) -- (3.5+\x,0.8) -- (4+\x,1.2) -- (4+\x,-0.4) -- cycle;
+			\draw[->] (3,0)--(6.8,0);
+			\node[below] at (4.7,-1.3) {Onde plane};
+		\end{tikzpicture}
+	\end{center}
+	
+	\textcolor{blue}{Plus on s'\'eloigne de \underline{la source}, plus le rayon de courbure de l'onde sph\'erique est grand et localement l'onde sph\'erique est proche \`a l'onde plane.}
+	
+	\begin{center}
+		\begin{tikzpicture}
+			\draw (-1.2,-1.2) rectangle (11,1.2);
+			\fill (0,0) circle (2pt);
+			\foreach \r in {0.3,0.6,0.9} \draw (0,0) circle (\r);
+			\foreach \k in {0,...,24} {\pgfmathsetmacro{\x}{1.3+0.39*\k}
+				\pgfmathsetmacro{\b}{0.45*max(0,1-\k/17)}
+				\draw (\x,-1.2) .. controls (\x+\b,-0.5) and (\x+\b,0.5) .. (\x,1.2);}
+			\node[below] at (1,-1.3) {onde sph\'erique};
+			\node[below] at (9,-1.3) {onde plane};
+		\end{tikzpicture}
+	\end{center}
+	
+	% ---------------- Equations d'onde
+	\renewcommand{\tcol}{red!80!black}\titre{\'Equations d'onde en forme g\'en\'erale}
+	\demo{D\'emonstration de propagation pour $\E$ \quad (dans le vide : $\rho=0$, $\j=\vec0$)}
+	On sait que :
+	\[ \begin{cases}\n\wedge\E=-\dd{\B}{t} & (1)\\[6pt] \n\wedge\B=\mu_0\j+\mu_0\varepsilon_0\dd{\E}{t} & (2)\end{cases} \]
+	Dans (1) :
+	\[ \n\wedge\E=\frac{\rho}{\varepsilon_0}\iff\n\wedge(\n\wedge\E)=-\frac{\partial}{\partial t}(\n\wedge\B) \]
+	D'apr\`es l'identit\'e de double rotationnel :
+	\[ \n\wedge(\n\wedge\E)=\n(\underbrace{\n\cdot\E}_{=0\text{ dans le vide}})-\Delta\E \]
+	\[ -\Delta\E=-\mu_0\varepsilon_0\frac{\partial^2\E}{\partial t^2}\iff\boxed{\Delta\E-\mu_0\varepsilon_0\frac{\partial^2\E}{\partial t^2}=0} \] \quad
+	\textcolor{bleu}{$\hookrightarrow$ \'equation de propagation de $\E$} \textcolor{bleu}{= \'equation d'onde dans le vide}
+	
+	\demo{D\'emonstration de propagation pour $\B$}
+	Dans (2), dans le vide ($\mu_0\j=0$) :
+	\[ \n\wedge\B=\mu_0\varepsilon_0\dd{\E}{t}\iff\n\wedge(\n\wedge\B)=\mu_0\varepsilon_0\frac{\partial}{\partial t}(\n\wedge\E) \]
+	\[ \iff\n(\underbrace{\n\cdot\B}_{0})-\Delta\B=-\mu_0\varepsilon_0\frac{\partial^2\B}{\partial t^2}\iff\boxed{\Delta\B-\mu_0\varepsilon_0\frac{\partial^2\B}{\partial t^2}=0} \] \quad
+	\textcolor{bleu}{$\hookrightarrow$ \'equation de propagation de $\B$} \textcolor{bleu}{= \'equation d'onde dans le vide}
+	
+	\demo{D\'emonstration d'onde pour $\E$ \quad ($\rho\neq0$, $\j\neq\vec0$)}
+	Dans (1) :
+	\[ \n(\n\cdot\E)-\Delta\E=-\frac{\partial}{\partial t}(\n\wedge\B) \]
+	\[ \n\Big(\frac{\rho}{\varepsilon_0}\Big)-\Delta\E=-\frac{\partial}{\partial t}\Big(\mu_0\j+\mu_0\varepsilon_0\dd{\E}{t}\Big) \]
+	\[ \Delta\E-\mu_0\varepsilon_0\frac{\partial^2\E}{\partial t^2}=\n\Big(\frac{\rho}{\varepsilon_0}\Big)+\mu_0\dd{\j}{t} \]
+	\[ \boxed{\Box\E=\n\Big(\frac{\rho}{\varepsilon_0}\Big)+\mu_0\dd{\j}{t}}\quad\textcolor{bleu}{\text{\'equation d'onde pour }\E} \]
+	
+	\demo{D\'emonstration de l'\'equation d'onde pour $\B$}
+	Dans (2) :
+	\[ \n\wedge(\n\wedge\B)=\mu_0\n\wedge\j+\mu_0\varepsilon_0\frac{\partial}{\partial t}(\n\wedge\E) \]
+	\[ -\Delta\B+\n(\underbrace{\n\cdot\B}_{0})=\mu_0\n\wedge\j+\mu_0\varepsilon_0\frac{\partial}{\partial t}\Big(-\dd{\B}{t}\Big) \]
+	\[ +\Delta\B=-\mu_0\n\wedge\j+\mu_0\varepsilon_0\frac{\partial^2\B}{\partial t^2} \]
+	\[ \boxed{\Delta\B-\mu_0\varepsilon_0\frac{\partial^2\B}{\partial t^2}=-\mu_0\n\wedge\j}\iff\boxed{\Box\B=-\mu_0\n\wedge\j} \]
+	\begin{center}\textcolor{bleu}{\'equation d'onde pour $\B$} = \'equation d'Alembert\end{center}
+	
+	\textcolor{vert}{\textbf{Interpr\'etation physique d'\'equation d'onde / d'Alembert :}}
+	\[ \text{Laplacien : }\Delta=\frac{\partial^2}{\partial x^2}+\frac{\partial^2}{\partial y^2}+\dots \]
+	\textcolor{blue}{d\'eriv\'ee seconde $\Rightarrow$ convexe $(\cap)$ $(f''<0)$ ou concave $(\cup)$ $(f''>0)$}
+	
+	\textcolor{blue}{$\hookrightarrow$ $\Sigma$ des d\'eriv\'ees secondes $\rightarrow$ ``moyenne'' de la fonction dans son ensemble}
+	
+	\textcolor{blue}{$\hookrightarrow$ Si $\Sigma>0$ ; $\Delta>0$ ; on a une trop forte \underline{convexit\'e} $\xrightarrow{(1)}$ \underline{flux net sortant}}
+	
+	\textcolor{blue}{$\hookrightarrow$ Si $\Sigma<0$ ; $\Delta<0$ ; on a une trop forte \underline{concavit\'e} $\xrightarrow{(2)}$ \underline{flux net entrant}}
+	
+	{
+		(1) Quand on a $f$ convexe, on a $f \nearrow\searrow$, ici la nature essaie de diminuer la taille en amplitude, de diminuer la valeur, autrement dit la $f$ perd quelque chose = sortie de flux net (flux net sortant).
+		
+		(2) Quand on a $f$ concave, on diminue $f \searrow\nearrow$, ici la nature essaie d'augmenter le minimum pour qu'elle reste toujours en \'equilibre, donc elle ajoute quelque chose = entrer flux net (flux net entrant).}
+	
+	Le flux net peut \^etre plusieurs choses (\'energie, mouvement, quantit\'e de quelque chose\dots) cela d\'epend du ph\'enom\`ene.
+	
+	% ---------------- Energie
+	\renewcommand{\tcol}{red!80!black}\titre{\'Energie \'electromagn\'etique}
+	L'\'energie em est localis\'ee au m\^eme endroit que les $\E$ et $\B$. On m\'esure la quantit\'e d'\'energie utilisant la densit\'e, car le $\E$ et $\B$ sont variables dans le temps ; et la densit\'e d'\'energie $(\omega)$ permet de suivre comment l'\'energie se propage.
+	
+	\textcolor{bleu}{Densit\'e d'\'energie \'electromagn\'etique $(\omega_{em})$, \'electrique $(\omega_e)$, magn\'etique $(\omega_m)$ :}
+	\[ \omega_{em}=\omega_e+\omega_m=\frac12\varepsilon_0E^2+\frac{1}{2\mu_0}B^2,\quad\omega_e=\frac12\varepsilon_0E^2,\quad\omega_m=\frac{1}{2\mu_0}B^2 \]
+	Au fait : \fbox{\'Energie \'Electromagn\'etique = Rayonnement}
+	
+	\renewcommand{\tcol}{red!80!black}\titre{Vecteur de Poynting et transport d'\'energie :}
+	Vecteur de Poynting $(\Pv)$ d\'ecrit le trajectoire de propagation de l'\'energie \'electromagn\'etique.
+	\[ \boxed{\Pv=\frac{1}{\mu_0}\E\wedge\B} \]
+	\begin{figure}
+		\centering
+		\begin{tikzpicture}[>=stealth,scale=1.35]
+			% axes
+			\draw[black,->] (-0.9,0)--(7.2,0);
+			\draw[black,->] (0,-1.5)--(0,2);
+			\draw[black] (-1.2,-0.825)--(2.2,1.5125);
+			% E (vert) et B (rouge)
+			\draw[vert,very thick,domain=0:6.283,samples=200] plot (\x,{1.2*sin(3*\x r)});
+			\draw[red!80!black,very thick,domain=0:6.283,samples=200] plot ({\x+0.8*sin(3*\x r)},{0.55*sin(3*\x r)});
+			% les trois vecteurs
+			\draw[->,line width=1.8pt] (2.094,0)--++(0,1.35) node[right,fill=white,inner sep=1pt,xshift=2pt]{$\E$};
+			\draw[->,line width=1.8pt] (2.094,0)--++(0.95,0.65) node[right,fill=white,inner sep=1pt]{$\B$};
+			\draw[->,line width=1.8pt] (2.094,0)--++(1.4,0) node[below,fill=white,inner sep=1pt,yshift=-2pt]{$\Pv$};
+		\end{tikzpicture}
+		\caption{Repr\'esentation graphique de propagation de l'OEM}
+	\end{figure}
+	Pour calculer le vecteur de Poynting dans une p\'eriode de temps $(T)$, on utilise la valeur moyenne du vecteur de Poynting $(\langle\Pv\rangle)$.
+	\[ \boxed{\langle\Pv\rangle=\frac1T\int_0^T|\Pv|\,dt}\qquad T:\text{ p\'eriode} \]
+	Pour calculer l'\'energie propag\'ee \`a travers une surface par rapport au temps, autrement dit, pour calculer l'\'energie EM dans syst\`eme, on utilise la puissance moyenne $(P_{moy})$
+	\[ \boxed{P_{moy}=\iint_S\langle\Pv\rangle\,dS} \]
+	
+	Dans le vide, une onde qui avance selon $x$ :
+	\[ \E=E_0\cos(kx-\omega t)\,\vec e_y,\qquad\B=\frac{E_0}{c}\cos(kx-\omega t)\,\vec e_z,\qquad k=\frac{\omega}{c} \]
+	\textcolor{blue}{$\E$, $\B$ et la direction de propagation sont perpendiculaires deux \`a deux.}
+	\[ \Pv=\frac{E_0^2}{\mu_0c}\cos^2(kx-\omega t)\,\vec e_x,\qquad\langle\Pv\rangle=\frac12\varepsilon_0cE_0^2\,\vec e_x \]
+	
+	\renewcommand{\tcol}{bleu}
+	
+	\renewcommand{\tcol}{red!80!black}\titre{Th\'eor\`eme de Poynting :}
+	\[ \n\cdot\Pv+\dd{\omega_{em}}{t}+\j\cdot\E=0 \]
+	\textcolor{blue}{$\n\cdot\Pv$ :} \\
+	$\hookrightarrow$ Si $\n\cdot\Pv>0$ ; c'est la quantit\'e d'\'energie qui sort de cet endroit. \\
+	$\hookrightarrow$ Si $\n\cdot\Pv<0$ ; c'est la quantit\'e d'\'energie qui entre \`a cet endroit.\\
+	
+	\textcolor{blue}{$\dd{\omega_{em}}{t}$ :} d\'ecrit comment la quantit\'e d'\'energie change
+	
+	\textcolor{blue}{$\j\cdot\E$} est la puissance par unit\'e de volume que le champ donne aux charges. Dans un conducteur ohmique, $\j=\gamma\E$, donc $\j\cdot\E=\gamma E^2\geq0$ : les \'electrons heurtent les atomes et cette \'energie devient de la chaleur. C'est pourquoi un fil parcouru par un courant chauffe.
+	
+	\renewcommand{\tcol}{bleu}
+	
+	\renewcommand{\tcol}{vert}\titre{D\'emonstration Theor\'{e}me de Poynting :}
+	On a :
+	\[ \n\wedge\B=\mu_0\j+\mu_0\varepsilon_0\dd{\E}{t}\quad(1)\qquad\n\wedge\E=-\dd{\B}{t}\quad(2) \]
+	Dans (1) :
+	\[ \E\cdot(\n\wedge\B)=\mu_0\,\E\cdot\j+\mu_0\varepsilon_0\,\E\cdot\dd{\E}{t} \]
+	\[ \textcolor{bleu}{\varepsilon_0\E\dd{\E}{t}=\varepsilon_0\dd{E^2}{t}=\varepsilon_0\frac12\dd{E^2}{t}=\dd{\omega_e}{t}} \]
+	\[ (x^2)'=2x\iff\boxed{x=\frac{(x^2)'}{2}} \]
+	\[ \boxed{\E\cdot(\n\wedge\B)=\mu_0\,\E\cdot\j+\mu_0\dd{\omega_e}{t}}\quad(\alpha) \]
+	Dans (2) :
+	\[ \B\cdot(\n\wedge\E)=-\B\cdot\dd{\B}{t} \]
+	\[ \B\cdot\dd{\B}{t}=\frac12\dd{B^2}{t}=\frac{\mu_0}{2\mu_0}\dd{B^2}{t}=\mu_0\dd{\omega_m}{t} \]
+	\[ \boxed{\B\cdot(\n\wedge\E)=-\mu_0\dd{\omega_m}{t}}\quad(\beta) \]
+	De $(\alpha)$ et $(\beta)$, $(\alpha-\beta)$ :
+	\[ \E\cdot(\n\wedge\B)-\B\cdot(\n\wedge\E)=\mu_0\,\E\cdot\j+\mu_0\dd{\omega_e}{t}+\mu_0\dd{\omega_m}{t} \]
+	\textcolor{bleu}{identit\'e vectorielle :}
+	\[ -\n\cdot(\E\wedge\B)=\mu_0\Big(\E\cdot\j+\frac{\partial}{\partial t}(\omega_e+\omega_m)\Big) \]
+	\[ -\n\cdot\Big(\frac{1}{\mu_0}\E\wedge\B\Big)=\E\cdot\j+\dd{\omega_{em}}{t} \]
+	\[ -\n\cdot\Pv=\E\cdot\j+\dd{\omega_{em}}{t}\iff\boxed{\n\cdot\Pv+\E\cdot\j+\dd{\omega_{em}}{t}=0} \]
+	\textcolor{bleu}{Dans le vide $\j=\vec0$ :}
+	\[ \boxed{\n\cdot\Pv+\dd{\omega_{em}}{t}=0} \]
+	
+	\renewcommand{\tcol}{bleu}
+	
+	\textbf{Forme Locale :}
+	\[ \n\cdot\Pv+\dd{\omega_{em}}{t}+\j\cdot\E=0 \]
+	\textbf{Forme Int\'egrale :}
+	\[ \int_{\mathcal{V}} \vec{\nabla} \cdot \vec{\pi} \, d\tau + \int_{\mathcal{V}} \frac{\partial w_{em}}{\partial t} \, d\tau = -\int_{\mathcal{V}} \vec{j} \cdot \vec{E} \, d\tau \implies \oint_{\mathcal{S}} \vec{\pi} \cdot d\vec{S} + \frac{d}{dt} \int_{\mathcal{V}} w_{em} \, d\tau = -\mathcal{P}_{\text{Joule}}\]
+	\textcolor{blue}{$\hookrightarrow$ $\oint_{\mathcal{S}} \vec{\pi} \cdot d\vec{S}$ :} flux d'\'energie sortant \`a travers la surface $\mathcal{S}$.\\
+	\textcolor{blue}{$\hookrightarrow$ $\frac{d}{dt} \int_{\mathcal{V}} w_{em} \, d\tau$ :} variation de l'\'energie stock\'ee dans $\mathcal{V}$. \\
+	\textcolor{blue}{$\hookrightarrow$ $-\mathcal{P}_{\text{Joule}}$ :} puissance c\'ed\'ee aux charges dans $\mathcal{V}$.
+	
+	\renewcommand{\tcol}{red!80!black}\titre{Onde Plane Progressive :}
+	Une onde plane progressive est une onde plane change sa propagation vers une direction fixe caract\'eris\'ee par un vecteur unitaire $\vec{e_u} = \alpha\vec{e_x}+\beta\vec{e_y}+\gamma\vec{e_z}$ avec ($\alpha^2+\beta^2+\gamma^2=1$), \`a tout instant t.
+	
+	\begin{figure}[h]
+		\centering
+		\begin{tikzpicture}[>=stealth]
+			% repere
+			\draw[->] (0,0) -- (0,3.2) node[above] {$z$};
+			\draw[->] (0,0) -- (7.5,0) node[right] {$y$};
+			\draw[->] (0,0) -- (-1.5,-1.3) node[below] {$x$};
+			\node[below right] at (0,0) {$O$};
+			
+			\begin{scope}[rotate=20]
+				\draw[dashed] (0,0) -- (6.5,0);
+				% plans d'onde
+				\foreach \x in {2.5,4,5.5}{
+					\filldraw[draw=blue!70!black, fill=blue!20, fill opacity=0.5]
+					(\x-0.4,-1.3) -- (\x+0.4,-0.7) -- (\x+0.4,1.3) -- (\x-0.4,0.7) -- cycle;
+				}
+				% vecteur unitaire et propagation
+				\draw[->, very thick, red] (0,0) -- (1.2,0) node[midway, below] {$\vec{e_u}$};
+				\draw[->, very thick, red] (5.5,0) -- (7,0) node[right] {propagation};
+				% point M du plan
+				\coordinate (H) at (4,0);
+				\coordinate (M) at (4.2,0.8);
+				\fill (H) circle (1.5pt) node[below right] {$H$};
+				\fill (M) circle (1.5pt) node[above] {$M$};
+				\draw[->, thick] (0,0) -- (M) node[midway, above] {$\vec{r}$};
+				\draw (H) -- (M);
+				\node[blue!70!black] at (4.2,1.7) {$\Pi$};
+			\end{scope}
+		\end{tikzpicture}
+		\caption{Onde plane progressive se propageant suivant $\vec{e_u}$.}
+	\end{figure}
+	
+	\renewcommand{\tcol}{vert}\titre{\'Equation d'onde / \'Equation de Propagation G\'en\'erale d'une Onde Plane Progressive :}
+	\[\frac{\partial^2 f(u, t)}{\partial u^2} - \frac{1}{c^2}\,\frac{\partial^2 f(u, t)}{\partial t^2} = 0\]
+	Si on choisit la direction selon l'axe $OX$, l'\'equation d'onde devient :
+	\[\frac{\partial^2 f(x, t)}{\partial x^2} - \frac{1}{c^2}\,\frac{\partial^2 f(x, t)}{\partial t^2} = 0\]
+	\renewcommand{\tcol}{vert}\titre{Solution G\'en\'erale de l'\'Equation d'onde / \'Equation de Propagation d'une Onde Plane Progressive :}
+	\[F(u, t) = f(u - ct) + g(u + ct)\]
+	Si on choisit la direction selon l'axe $OX$, la solution de l'\'equation d'onde devient :
+	\[F(x, t) = f(x - ct) + g(x + ct)\]
+	
+	\textcolor{vert}{\textbf{Interpr\'etation Phyisique :}}
+	
+	$f(u - ct)$ repr\'esente la propagation de l'\textbf{onde plane progressive} \underline{sans d\'eformation} dans le sens des $x$ croissants (positifs).
+	
+	\begin{figure}[h]
+		\centering
+		\begin{tikzpicture}[>=stealth]
+			\draw[->] (0,0) -- (8.5,0) node[right] {$x$};
+			\draw[->] (0,0) -- (0,2.2) node[above] {$f(u-ct)$};
+			\draw[thick, blue, domain=0:8, samples=150] plot (\x, {1.5*exp(-3*(\x-2)^2)});
+			\draw[thick, blue, dashed, domain=0:8, samples=150] plot (\x, {1.5*exp(-3*(\x-5.5)^2)});
+			\node[blue] at (2,1.8) {$t=0$};
+			\node[blue] at (5.5,1.8) {$t=t_1>0$};
+			\draw[->, very thick, red] (2.7,1) -- (4.7,1) node[midway, above] {$ct_1$};
+		\end{tikzpicture}
+		\caption{Propagation sans d\'eformation dans le sens croissant.}
+	\end{figure}
+	
+	$g(u + ct)$ repr\'esente la propagation de l'\textbf{onde plane progressive} \underline{sans d\'eformation} dans le sens des $x$ d\'ecroissants.
+	
+	\begin{figure}[h]
+		\centering
+		\begin{tikzpicture}[>=stealth]
+			\draw[->] (0,0) -- (8.5,0) node[right] {$x$};
+			\draw[->] (0,0) -- (0,2.2) node[above] {$g(u+ct)$};
+			\draw[thick, red, domain=0:8, samples=150] plot (\x, {1.5*exp(-3*(\x-6)^2)});
+			\draw[thick, red, dashed, domain=0:8, samples=150] plot (\x, {1.5*exp(-3*(\x-2.5)^2)});
+			\node[red] at (6,1.8) {$t=0$};
+			\node[red] at (2.5,1.8) {$t=t_1>0$};
+			\draw[->, very thick, blue] (5.3,1) -- (3.3,1) node[midway, above] {$ct_1$};
+		\end{tikzpicture}
+		\caption{Propagation sans d\'eformation dans le sens d\'ecroissant.}
+	\end{figure}
+	
+	\textcolor{blue}{$\rightarrow$ La \textbf{Solution G\'en\'erale} est la \underline{superposition} de ces deux ondes planes progressives.}
+	
+	\begin{figure}[h]
+		\centering
+		\begin{tikzpicture}[>=stealth,
+			declare function={
+				f(\x)=1.2*exp(-4*\x*\x);
+				g(\x)=0.7*exp(-4*\x*\x);
+			}]
+			
+			% --- 1) avant ---
+			\node[font=\bfseries] at (4,2.1) {1) Avant : les deux ondes se rapprochent};
+			\draw[->] (0,0) -- (8.5,0) node[right] {$x$};
+			\draw[very thick, blue, domain=0:8, samples=200] plot (\x, {f(\x-1.8)});
+			\draw[very thick, red, domain=0:8, samples=200] plot (\x, {g(\x-6.2)});
+			\draw[->, thick, blue] (2.3,0.8) -- (3.3,0.8) node[midway, above] {$f$};
+			\draw[->, thick, red] (5.7,0.8) -- (4.7,0.8) node[midway, above] {$g$};
+			
+			% --- 2) rencontre ---
+			\begin{scope}[yshift=-3.8cm]
+				\node[font=\bfseries] at (4,2.6) {2) Superposition : on additionne ($f+g$)};
+				\draw[->] (0,0) -- (8.5,0) node[right] {$x$};
+				\draw[thick, dashed, blue, domain=0:8, samples=200] plot (\x, {f(\x-4)});
+				\draw[thick, dashed, red, domain=0:8, samples=200] plot (\x, {g(\x-4)});
+				\draw[very thick, violet, domain=0:8, samples=200] plot (\x, {f(\x-4)+g(\x-4)});
+				\node[violet, right] at (4.3,1.6) {$f+g$};
+			\end{scope}
+			
+			% --- 3) apres ---
+			\begin{scope}[yshift=-7.1cm]
+				\node[font=\bfseries] at (4,2.1) {3) Apr\`es : chaque onde garde sa forme};
+				\draw[->] (0,0) -- (8.5,0) node[right] {$x$};
+				\draw[very thick, red, domain=0:8, samples=200] plot (\x, {g(\x-1.8)});
+				\draw[very thick, blue, domain=0:8, samples=200] plot (\x, {f(\x-6.2)});
+				\draw[->, thick, red] (1.3,0.8) -- (0.3,0.8) node[midway, above] {$g$};
+				\draw[->, thick, blue] (6.7,0.8) -- (7.7,0.8) node[midway, above] {$f$};
+			\end{scope}
+		\end{tikzpicture}
+		\caption{Superposition de deux ondes : $u(x,t)=f(x-ct)+g(x+ct)$.}
+	\end{figure}
+	\newpage
+	\textcolor{red}{\textbf{Remarques :}}
+	
+	Le plupart des temps, on cons\'ed\'ere l'onde plane progressive propage dans un sens, donc on n\'eglige l'un des fonctions ($f(x - ct) = 0$ ou $g(x + ct) = 0$), donc on parle de \textbf{onde plane progressive monochromatique}.
+	
+	Les champs $\E$ et $\B$ sont perpendiculaires au sens de propagation $\vec{e_x}$ (ou $\vec{e_x}$), donc on dit que \textbf{$\E$ et $\B$ sont transrverses \`a une onde plane}.
+	
+	\renewcommand{\tcol}{red!80!black}\titre{Structure de l'Onde Plane Progressive dans le vide :}
+	
+	Une onde plane progressive dans le vide ($\rho = 0$ et $\vec{j} = \vec{0}$) est une onde électromagnétique se propageant sans atténuation à la vitesse $c$, dont les champs $\vec{E}$ et $\vec{B}$ sont uniformes sur tout plan perpendiculaire à la direction de propagation. 
+	\[\|\E\| = c\|\B\|\]
+	
+	$\hookrightarrow$ Cette relation semble que $\omega_e = \omega_m$.
+	
+	$\hookrightarrow$ Le vecteur de Poynting $\vec{\pi}$ dirige vers le sens de $\vec{u_z}$.
+	
+	\begin{figure}[h]
+		\centering
+		\begin{tikzpicture}[>=stealth]
+			% axes
+			\draw[->, thick] (0,0) -- (9.5,0) node[right] {$z$};
+			\draw[->, thick] (0,0) -- (0,2.5) node[above] {$x$};
+			\draw[->, thick] (0,0) -- (-1.6,-1.3) node[below left] {$y$};
+			
+			% champ E (plan xOz)
+			\draw[very thick, red, domain=0:8, samples=200]
+			plot (\x, {1.6*sin(90*\x)});
+			% champ B (plan yOz)
+			\draw[very thick, blue, domain=0:8, samples=200]
+			plot ({\x - 0.66*sin(90*\x)}, {-0.54*sin(90*\x)});
+			
+			% vecteurs
+			\foreach \z/\s in {1/1, 3/-1, 5/1, 7/-1}{
+				\draw[->, thick, red] (\z,0) -- (\z, {1.6*\s});
+				\draw[->, thick, blue] (\z,0) -- ({\z - 0.66*\s}, {-0.54*\s});
+			}
+			\node[red] at (1,1.9) {$\vec{E}$};
+			\node[blue] at (0.2,-0.85) {$\vec{B}$};
+			
+			% direction de propagation
+			\draw[->, very thick] (8.2,0.4) -- (9.4,0.4) node[midway, above] {$\vec{u}_z$};
+		\end{tikzpicture}
+		\caption{Onde plane progressive transversale : $\vec{E} \perp \vec{B} \perp \vec{u}_z$, en phase.}
+	\end{figure}
+	
+	\renewcommand{\tcol}{red!80!black}\titre{Onde Sph\'erique Progressive :}
+	Une onde sph\'erique progressive est une onde sph\'erique s'\'eloigne de sa source \`a tout instant t.
+	
+	$\rightarrow$ Les champs $\E$ et $\B$ ne d\'ependent que de la \textbf{distance} $r = \|\vec{r}\|$.
+	Dans on peut \'ecrire :
+	\[\E = \E(r,t) , \B =\B(r,t) (ou F = F(r,t))\]
+	
+	\begin{figure}[h]
+		\centering
+		\begin{tikzpicture}[>=stealth]
+			% fronts d'onde
+			\draw[very thick, blue] (0,0) circle (1);
+			\draw[thick, blue!70] (0,0) circle (2);
+			\draw[blue!50] (0,0) circle (3);
+			
+			% source
+			\fill[red] (0,0) circle (3pt) node[below=3pt] {$S$};
+			
+			% propagation
+			\foreach \a in {0,90,180,270}
+			\draw[->, very thick, red] (\a:1.1) -- (\a:3.6);
+			
+			% deux points a la meme distance r
+			\coordinate (M) at (45:2);
+			\coordinate (N) at (150:2);
+			\draw[dashed] (0,0) -- (M) node[midway, above left=-2pt] {$r$};
+			\draw[dashed] (0,0) -- (N) node[midway, below left=-2pt] {$r$};
+			\fill (M) circle (2pt) node[above right] {$M_1$};
+			\fill (N) circle (2pt) node[above left] {$M_2$};
+			
+			\node at (0,-4) {$M_1$ et $M_2$ : m\^eme $r$ $\Rightarrow$ m\^eme valeur $F(r,t)$};
+		\end{tikzpicture}
+		\caption{Onde sph\'erique progressive s'\'eloignant de la source $S$.}
+	\end{figure}
+	
+	\textcolor{blue}{$\hookrightarrow$ Les vecteurs $\B$, $\E$ et $\vec(u_z)$ forment un tri\`ere direct, alors on dit que cette onde est \textbf{transversale}.}
+	
+	\renewcommand{\tcol}{vert}\titre{\'Equation d'onde/\'Equation de Propagation G\'en\'erale d'une Onde Sph\'erique Progressive :}
+	
+	\[\frac{\partial^2}{\partial r^2}(rF) - \frac{1}{c^2}\frac{\partial^2}{\partial t^2}(rF) = 0\]
+	
+	\renewcommand{\tcol}{vert}\titre{Solution G\'en\'erale de l'\'Equation d'onde/\'Equation de Propagation G\'en\'erale d'une Onde Sph\'erique Progressive :}
+	
+	\[F(r, t) = \frac{1}{r}\bigl[f(r - ct) + g(r + ct)\bigr]\]
+	
+	\textcolor{red}{\textbf{Remarque :}}
+	
+	L'intensit\'e de l'onde sph\'erique diminue quand $r$ augmente, c'est-\`a-dire lorsqu'on s'\'eloigne de la source. Loin de la source, dans une petite r\'egion de l'espace, \textbf{on consid\`ere l'onde sph\'erique comme une onde plane progressive}.
+	
+	\begin{figure}[h]
+		\centering
+		\begin{tikzpicture}[>=stealth, scale=0.9]
+			% source
+			\fill[red] (0,0) circle (3pt) node[left] {$S$};
+			
+			% fronts d'onde : l'intensite diminue
+			\foreach \r/\op in {1/100, 2/80, 3/65, 4/50, 5/40, 6/32}
+			\draw[very thick, blue!\op] (-35:\r) arc (-35:35:\r);
+			\draw[->, thick, red] (0,0) -- (7,0) node[right] {$r$};
+			
+			% petite zone loin de la source
+			\draw[thick, dashed] (5.5,-0.6) rectangle (6.5,0.6);
+			
+			% zoom
+			\draw[thick, dashed] (8.3,-1.6) rectangle (11.5,1.6);
+			\draw[dashed, gray] (6.5,0.6) -- (8.3,1.6);
+			\draw[dashed, gray] (6.5,-0.6) -- (8.3,-1.6);
+			\foreach \x in {9,9.9,10.8}
+			\draw[very thick, blue!60] (\x,-1.2) -- (\x,1.2);
+			\draw[->, very thick, red] (9,0) -- (11.2,0) node[above left] {$\vec{e_u}$};
+			
+			\node at (3,-4) {Onde sph\'erique};
+			\node at (9.9,-2.1) {Localement plane};
+		\end{tikzpicture}
+		\caption{Loin de la source, une petite portion du front sph\'erique est quasiment plane.}
+	\end{figure}
+	
+	\newpage
+	\renewcommand{\tcol}{red!80!black}\titre{Onde Plane Progressive Monochromatique / Harmonique :}
+	Lors de calcule de $F(M,t)$, les nombres complexes facilite le calcul plus facile que $\cos(\theta)$ et $\sin(\theta)$, car eux ils le rendent difficile quand on calcule leurs d\'eriv\'ees les int\'egrales.
+	$$\boxed{e^{j\theta} = \cos\theta + j\sin\theta}$$
+	
+	L'onde plane progressive monochromatique est caractérisée par une fréquence unique (ou pulsation $\omega$ unique, car \textcolor{blue}{$\omega = 2\pi f$}).
+	
+	Avec
+	
+	\textcolor{blue}{\[F(M,t) = F_m \cos(\vec{k}\cdot\vec{r} - \omega t + \varphi)\]}
+	
+	où $F_m$ : amplitude (module de f)
+	
+	\renewcommand{\tcol}{vert}\titre{Notation Complexe :}
+	
+	$$F(M,t) = F_m\, e^{j(\vec{k}\cdot\vec{r} - \omega t)}$$
+	
+	Amplitude complexe : $F_m = F_me^{j\varphi}$
+	
+	$\hookrightarrow$ Alors $\E$ et $B$ en notation complexe :
+	
+	\textcolor{blue}{\[\vec{\bar{E}} = \vec{\bar{E_0}}\, e^{j(\vec{k}\cdot\vec{r} - \omega t)}\]}
+	\textcolor{blue}{\[\vec{\bar{B}} = \vec{\bar{B_0}}\, e^{j(\vec{k}\cdot\vec{r} - \omega t)}\]}
+	
+	Comme on sait, la notation complexe donne la partie $Re(F)$ et $Im(F)$.
+	
+	\textcolor{blue}{* En physique on ne travaille pas avec $Im(F)$, on travaille seulement avec la valeur réelle :}
+	
+	\[\vec{E} = \mathrm{Re}\left[\vec{\bar{E}}(\vec{r},t)\right]\]
+	\[\vec{B} = \mathrm{Re}\left[\vec{\bar{B}}(\vec{r},t)\right]\]
+	
+	\renewcommand{\tcol}{vert}\titre{Cons\'equences de la Notation Complexe :}
+	
+\end{document}
