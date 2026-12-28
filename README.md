@@ -16,6 +16,8 @@ Readme's contains straight videos with notes all in Moroccan, that would help yo
 ## Modules
 - mecanique du solide
 - electromagnetisme
+- algebre 01
+- thermodynamique 01
 
 ---
 
