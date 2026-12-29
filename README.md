@@ -22,7 +22,7 @@ Readme's contains straight videos with notes all in Moroccan, that would help yo
 - chimie organique (S3)
 - algebre 01 (S1)
 - thermodynamique 01 (S1)
-- mecanique du points materiels
+- mecanique du points materiels (S1)
 
 ---
 
