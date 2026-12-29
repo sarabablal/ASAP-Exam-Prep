@@ -75,12 +75,12 @@ bnisba les questions de cours, i've been working on a pdf where i explained all 
 
 **not done yet**, but you can check it here :
 
-<a href="ASAP-Exam-Prep/Electromagnetism/electromagnetism.pdf">
+<a href="./electromagnetism.pdf">
   <img src="./assets/pdf-button.svg" alt="View & Download PDF" height="44" />
 </a>
 
 you access to cheatsheet here :
 
-<a href="ASAP-Exam-Prep/Electromagnetism/cheatsheet-em.pdf">
+<a href="./cheatsheet-em.pdf">
   <img src="./assets/pdf-button.svg" alt="View & Download PDF" height="44" />
 </a>
