@@ -14,10 +14,15 @@ Readme's contains straight videos with notes all in Moroccan, that would help yo
 4. 7ell exercice b yeddik bla correction.
 
 ## Modules
-- mecanique du solide
-- electromagnetisme
-- algebre 01
-- thermodynamique 01
+- mecanique du solide (S3)
+- electromagnetisme (S3)
+- mathematique pour la physique (S3)
+- circuit electrique (S3)
+- francais 01 (S3)
+- chimie organique (S3)
+- algebre 01 (S1)
+- thermodynamique 01 (S1)
+- mecanique du points materiels
 
 ---
 
