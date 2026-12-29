@@ -79,4 +79,8 @@ bnisba les questions de cours, i've been working on a pdf where i explained all 
   <img src="./assets/pdf-button.svg" alt="View & Download PDF" height="44" />
 </a>
 
-> i might do a cheatsheet later.
+you access to cheatsheet here :
+
+<a href="./Electromagnetism/cheatsheet-em.pdf">
+  <img src="./assets/pdf-button.svg" alt="View & Download PDF" height="44" />
+</a>
