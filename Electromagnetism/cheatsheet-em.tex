@@ -1,0 +1,283 @@
+\documentclass[9pt,a4paper]{extarticle}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}\usepackage{lmodern}
+\usepackage[margin=8mm]{geometry}
+\usepackage{amsmath,amssymb,esint,multicol,xcolor,enumitem,tikz}
+
+
+\setlist{nosep,leftmargin=*}
+\setlength{\parindent}{0pt}\setlength{\columnsep}{6mm}\setlength{\columnseprule}{0.3pt}\pagestyle{empty}
+\newenvironment{B}[2][]{\par\medskip{\large\bfseries #2}\par\vspace{-1.5mm}\rule{\linewidth}{0.4pt}\par}{\par}
+\newcommand{\f}[1]{\boxed{#1}}
+\newcommand{\K}[1]{\textbf{#1}}
+\newcommand{\W}[1]{\textsuperscript{\bfseries(!#1)}}
+\newcommand{\E}{\vec E}\newcommand{\Bv}{\vec B}\newcommand{\J}{\vec j}\newcommand{\A}{\vec A}\newcommand{\Pv}{\vec\Pi}
+\newcommand{\dv}{\vec\nabla\cdot}\newcommand{\rot}{\vec\nabla\wedge}
+\newcommand{\dt}[1]{\frac{\partial #1}{\partial t}}
+\newcommand{\dtt}[1]{\frac{\partial^2 #1}{\partial t^2}}
+\begin{document}
+	\begin{center}{\LARGE\bfseries Électromagnétisme — Cheatsheet}\\ Sara Bablal · TC Physique (S3) · 2026--2027\end{center}
+	\begin{multicols*}{2}
+		\begin{B}{Avant de Commencer}
+			\K{Sources} $(\rho,\J)$ créent les \K{champs} $(\E,\Bv)$ $\to$ les champs se propagent en \K{ondes} $\to$ les ondes transportent de l'\K{énergie}.
+			\begin{itemize}
+				\item \K{Divergence} $\dv\vec f$ : mesure ce qui sort d'un point (source ou puits).
+				\item \K{Rotationnel} $\rot\vec f$ : mesure comment le champ tourne autour d'un point.
+				\item \K{Gradient} $\vec\nabla V$ : indique la direction où $V$ augmente le plus vite.
+				\item $\E$ : l'influence exercée par les charges sur l'espace environnant.
+				\item $\Bv$ : l'influence des courants électriques et des champs électriques variables dans le temps.
+				\item $\rho$ : la densité volumique, décrit la manière dont la charge est répartie dans l'espace.
+				\item $\J$ : la densité de courant, décrit le flux local de charges en mvt.
+			\end{itemize}
+			\K{Continuité} (conservation de la charge) : la charge se déplace d'une région à une autre.
+			\[\f{\dv\J+\dt\rho=0}\]
+		\end{B}
+		\begin{B}{Équations de Maxwell : outils}
+			Décrivent les comportements des charges. \K{Forme locale} : en chaque point de l'espace. \K{Forme intégrale} : sur une surface ou un volume.\\
+			\K{Divergence (Green--Ostrogradsky)}\W{1}
+			\[\iint_S\dv\vec f\,d\vec S=\oint_C\vec f\,dS\]
+			\K{Stokes}
+			\[\iint_S(\rot\vec f)\,d\vec S=\oint_C\vec f\cdot d\vec\ell\]
+		\end{B}
+		\begin{B}[red]{1. Maxwell--Gauss}
+			\[\f{\dv\E=\frac{\rho}{\varepsilon_0}}\qquad\f{\oiint_S\E\cdot d\vec S=\frac{Q_{int}}{\varepsilon_0}}\]
+			Les charges électriques sont les sources fondamentales du champ électrique.
+			\begin{itemize}
+				\item $\rho>0$ (+, \K{source}) : les lignes de $\E$ émergent de la charge et se propagent vers l'extérieur.
+				\item $\rho<0$ ($-$, \K{puits}) : les lignes de $\E$ convergent vers la charge.
+				\item $\rho=0$ : $\E$ n'est ni créé ni détruit dans cette région, alors que $\E$ traverse l'espace donc $\E$ est à flux conservatif : $\dv\E=0$.
+			\end{itemize}
+			Le flux total du $\E$ à travers une surface fermée est proportionnel à la charge continue dans cette surface.\\
+			Charges \textbf{non continues} $\to$ flux nul $\to$ \K{forme locale}.\\
+			Charges \textbf{continues} $\to$ flux non nul $\to$ \K{forme intégrale}.
+		\end{B}
+		\begin{B}[red]{2. Maxwell--Thomson}
+			\[\f{\dv\Bv=0}\qquad\f{\oiint_S\Bv\cdot d\vec S=0}\]
+			$\Bv$ ne possède aucune source ponctuelle. Le flux total à travers toute surface fermée est tjrs nul.
+			\begin{itemize}
+				\item $\Bv$ n'a pas un monopôle magnétique comme $\E$, il a un dipôle (Nord et Sud). $\Bv$ est \K{solénoïdal}.
+				\item Si $\Bv$ admet un monopôle : $\dv\Bv=\mu_0\rho_m$
+				\item $\mu_0$ : perméabilité du vide, mesure la capacité à propager $\Bv$ dans le vide.
+				\item $\varepsilon_0$ : permittivité du vide, mesure la capacité à propager $\E$ dans le vide.
+				\item $\J$ : mesure le flux (mvt) des charges à travers une surface donnée au cours du temps.
+			\end{itemize}
+			D'après MT, on a trouvé le \K{vecteur potentiel magnétique} :
+			\[\dv\Bv=0\iff\dv(\rot\A)=0\iff\f{\Bv=\rot\A}\]
+			\K{Rôle de $\A$} : outil mathématique fondamental ; simplifie la résolution des éq. de M ; utilisé dans la théorie des OEM ; rôle central dans l'électrodynamique quantique.
+		\end{B}
+		\begin{B}[red]{3. Maxwell--Faraday}
+			\[\f{\rot\E=-\dt\Bv}\qquad\f{\oint_C\E\cdot d\vec\ell=-\frac{d}{dt}\iint_S\Bv\cdot d\vec S}\]
+			La variation temporelle de $\Bv$ crée un champ électrique appelé \K{champ induit} (avec création d'un courant induit).
+			\begin{itemize}
+				\item \K{Lenz} (pourquoi le moins ?) : essentiel pour la stabilité de l'univers et l'existence d'ondes stables, et pour respecter la conservation des charges.\W{2}
+				\item Faraday permet le transport efficace de l'électricité sur de longues distances.
+			\end{itemize}
+			La circulation de $\E$ = force électromotrice induite $e$. La f.e.m. induite dans un circuit est égale à l'opposé de la variation temporelle du flux magnétique traversant ce circuit.
+			\[e=\oint_C\E\cdot d\vec\ell,\ \ \Phi=\iint_S\Bv\cdot d\vec S,\ \ \f{e=-\frac{d\Phi}{dt}}\]
+		\end{B}
+		\begin{B}[red]{4. Maxwell--Ampère}
+			\[\f{\rot\Bv=\underbrace{\mu_0\J}_{\text{conduction}}+\underbrace{\mu_0\varepsilon_0\dt\E}_{\text{déplacement}}}\]
+			\[\oint_C\Bv\cdot d\vec\ell=\mu_0I_{\text{enlacé}}+\mu_0\varepsilon_0\frac{d\Phi_E}{dt},\quad\Phi_E=\iint_S\E\cdot d\vec S\]
+			\begin{itemize}
+				\item \K{Conduction} : les charges en mvt dans un conducteur produisent un champ magnétique.
+				\item \K{Déplacement} : le champ électrique variable dans le temps peut produire un champ électrique\W{3}, même en absence de mvt des charges.
+			\end{itemize}
+			Ce qui explique l'existence des ondes magnétiques dans le vide.
+		\end{B}
+		\begin{B}[teal]{Maxwell dans le vide : $\rho=0$, $\J=\vec0$}
+			Vide = il n'y a rien. Puisque $\rho=0$ ; pas de flux de champ magnétique $\iff\J=\vec0$ pas de $\E$.\W{4}\\[1mm]
+			\renewcommand{\arraystretch}{1.8}
+			\begin{tabular}{@{}lll@{}}
+				\K{MG}&$\dv\E=0$&$\oiint\E\cdot d\vec S=0$\\
+				\K{MT}&$\dv\Bv=0$&$\oiint\Bv\cdot d\vec S=0$\\
+				\K{MF}&$\rot\E=-\dt\Bv$&$\oint\E\cdot d\vec\ell=-\frac{d}{dt}\iint\Bv\cdot d\vec S$\\
+				\K{MA}&$\rot\Bv=\mu_0\varepsilon_0\dt\E$&$\oint\Bv\cdot d\vec\ell=\mu_0\varepsilon_0\frac{d}{dt}\iint\E\cdot d\vec S$
+			\end{tabular}
+			\begin{itemize}
+				\item MG : flux de $\E$ nul, aucune source locale en absence des charges.
+				\item MT : flux de $\Bv$ nul, les lignes sont tjrs fermées en absence de monopôles.
+				\item MF : le phénomène d'induction se produit dans le vide.
+				\item MA : la variation de $\E$ crée un $\Bv$, même sans courant.
+				\item \K{MF + MA} décrivent l'équation de propagation de l'OEM.
+			\end{itemize}
+		\end{B}
+		\begin{B}[violet]{Potentiels et potentiels retardés}
+			Champs électriques : \K{deux sources}.\\
+			1. \K{Distribution de charges} : contribution électrostatique qui crée un potentiel $V$ de toutes les charges ($\nabla V$) ; les charges se stabilisent à leur potentiel le plus bas, alors $\E=-\vec\nabla V$.\\
+			2. \K{Variation temporelle de $\Bv$} : induction, $\E=\dt\A$\W{5}
+			\[\f{\E=-\vec\nabla V-\dt\A}\]
+			\[\rot\E=-\underbrace{\rot(\vec\nabla V)}_{0}-\dt{(\rot\A)}=-\dt\Bv\ \ (\text{MF})\]
+			\K{Régime stationnaire} $\dt{}=0$ : $\E=-\vec\nabla V\iff\rot\E=0$.\\
+			\K{Jauge de Lorentz} (MLHI) : \[\f{\dv\A+\frac1{c^2}\dt V=0},\quad c=\frac1{\sqrt{\varepsilon_0\mu_0}}\]
+			Éq. différentielles de 2\textsuperscript{ème} degré :
+			\[\f{\Delta V-\frac1{c^2}\dtt V=-\frac{\rho}{\varepsilon_0}}\ (\square V=-\tfrac{\rho}{\varepsilon_0})\]
+			\[\f{\Delta\A-\frac1{c^2}\dtt\A=-\mu_0\J}\ (\square\A=-\mu_0\J)\]
+			$\square$ = d'Alembertien. \K{Solutions} :
+			\[V(\vec r,t)=\frac1{4\pi\varepsilon_0}\iiint\frac{\rho(\vec r\,',t_{ret})}{|\vec r-\vec r\,'|}d\tau'\]
+			\[\A(\vec r,t)=\frac{\mu_0}{4\pi}\iiint\frac{\J(\vec r\,',t_{ret})}{|\vec r-\vec r\,'|}d\tau'\]
+			\[\f{t_{ret}=t-\frac{|\vec r-\vec r\,'|}{c}}\]
+			\begin{itemize}
+				\item $\vec r\,'$ (à $t_{ret}$) $\to$ $\vec r$ (à $t$). $|\vec r-\vec r\,'|$ = distance $d$, $c$ = vitesse $v$, $d/v=t$ ; $t_{ret}=t-t'$ ($t$ : maintenant ; $t'$ : temps mis pour parcourir la distance).
+				\item L'état des potentiels en $\vec r$ à $t$ dépend des sources à l'instant antérieur $t_{ret}$.
+				\item \K{Causalité} : $t_{ret}$ (cause) $\to t$ (résultat). Si $t_{ret}$ n'existait pas, $t$ n'existerait pas non plus.
+				\item L'effet (champ) suit tjrs la cause (source) après un délai fini.
+			\end{itemize}
+			\K{Régime permanent} ($d/dt=0$) :
+			\[V(\vec r)=\frac1{4\pi\varepsilon_0}\iiint\frac{\rho(\vec r\,')}{|\vec r-\vec r\,'|}d\tau'\]
+			\[\A(\vec r)=\frac{\mu_0}{4\pi}\iiint\frac{\J(\vec r\,')}{|\vec r-\vec r\,'|}d\tau'\]
+		\end{B}
+		\begin{B}{MHTI}
+			\begin{itemize}
+				\item \K{Transparent} : laisse passer l'onde sans la bloquer.
+				\item \K{Homogène} : identique partout.
+				\item \K{Isotrope} (isentrope)\W{6} : réagit de la même façon dans toutes les directions.
+				\item \K{Dispersif} : la vitesse dépend de la fréquence (les couleurs se séparent, comme le prisme).
+			\end{itemize}
+		\end{B}
+		\begin{B}{Onde Électromagnétique (OEM)}
+			Vitesse dans MHTI : pas $c$, mais $v_\varphi$ (vitesse de phase) :
+			\[\f{v_\varphi=\frac cn},\ c=\frac1{\sqrt{\varepsilon_0\mu_0}}=3\cdot10^8,\ n>1\text{ (indice de réfraction)}\]
+			\begin{itemize}
+				\item \K{Ondulatoire} : perturbation continue, oscillation couplée d'un $\E$ et d'un $\Bv$ qui se propagent. \textbf{Explique la propagation.}
+				\item \K{Corpusculaire} : flux discontinu de photons qui échangent de l'énergie de manière discrète avec la matière. \textbf{Explique l'effet photoélectrique}, l'absorption et l'émission par quanta (quantum : la plus petite quantité indivisible d'une grandeur).
+				\item Les deux = \K{Dualité onde-corpuscule}.
+			\end{itemize}
+			\K{Photon} : quantum d'énergie de la lumière, sans masse, vitesse maximale :
+			\[\f{E=h\nu}\qquad\f{p=\frac h\lambda}\]
+			\K{Front d'onde} : la forme que prend l'onde à un instant donné.
+			\begin{itemize}
+				\item \K{Sphérique} : sphères concentriques centrées sur la source (comme l'eau).
+				\item \K{Plane} : plans parallèles entre eux.
+			\end{itemize}
+			Plus on s'éloigne de la source, plus le rayon de courbure est grand : localement sphérique $\approx$ plane.
+			\begin{center}\begin{tikzpicture}[scale=.45]
+					\foreach\r in{.5,1,1.5}\draw(0,0)circle(\r);\fill(0,0)circle(2pt);
+					\draw[->](2,0)--(3,0);\foreach\x in{3.5,4,4.5}\draw(\x,-1.5)--(\x,1.5);
+			\end{tikzpicture}\end{center}
+		\end{B}
+		\begin{B}[orange]{Équations d'onde}
+			\K{$\E$ dans le vide.} Partir de :
+			\[\rot\E=-\dt\Bv\ (1),\quad\rot\Bv=\mu_0\J+\mu_0\varepsilon_0\dt\E\ (2)\]
+			Dans (1) : $\rot\E=\frac\rho{\varepsilon_0}$\W{7} $\iff\rot(\rot\E)=-\dt{}(\rot\Bv)$\\
+			Double rotationnel :
+			\[\rot(\rot\E)=\vec\nabla(\underbrace{\dv\E}_{=0})-\Delta\E\]
+			\[\f{\Delta\E-\mu_0\varepsilon_0\dtt\E=0}\]
+			\K{$\Bv$ dans le vide.} Dans (2), $\mu_0\J=0$ :
+			\[\rot(\rot\Bv)=\mu_0\varepsilon_0\dt{}(\rot\E)\]
+			\[\vec\nabla(\underbrace{\dv\Bv}_{0})-\Delta\Bv=-\mu_0\varepsilon_0\dtt\Bv\]
+			\[\f{\Delta\Bv-\mu_0\varepsilon_0\dtt\Bv=0}\]
+			\K{$\E$ avec sources} ($\rho\ne0,\J\ne\vec0$). Dans (1) :
+			\[\vec\nabla(\dv\E)-\Delta\E=-\dt{}(\rot\Bv)\]
+			\[\vec\nabla\Big(\tfrac\rho{\varepsilon_0}\Big)-\Delta\E=-\dt{}\Big(\mu_0\J+\mu_0\varepsilon_0\dt\E\Big)\]
+			\[\f{\square\E=\vec\nabla\Big(\frac\rho{\varepsilon_0}\Big)+\mu_0\dt\J}\]
+			\K{$\Bv$ avec sources.} Dans (2) :
+			\[\rot(\rot\Bv)=\mu_0\rot\J+\mu_0\varepsilon_0\dt{}(\rot\E)\]
+			\[-\Delta\Bv+\vec\nabla(\underbrace{\dv\Bv}_{0})=\mu_0\rot\J+\mu_0\varepsilon_0\dt{}\Big(-\dt\Bv\Big)\]
+			\[\f{\square\Bv=-\mu_0\rot\J}\quad(\text{éq. d'Alembert})\]
+			\K{Interprétation.} $\Delta=\frac{\partial^2}{\partial x^2}+\frac{\partial^2}{\partial y^2}+\dots$ ; dérivée seconde : convexe $(\cap)$ $(f''<0)$ ou concave $(\cup)$ $(f''>0)$\W{8}. $\Sigma$ des dérivées secondes $\to$ moyenne de la fonction dans son ensemble.
+			\begin{itemize}
+				\item $\Delta>0$ : trop forte convexité $\to$ \K{flux net sortant}. $f$ convexe ($\nearrow\searrow$) : la nature essaie de diminuer l'amplitude, la valeur : $f$ perd quelque chose.
+				\item $\Delta<0$ : trop forte concavité $\to$ \K{flux net entrant}. $f$ concave ($\searrow\nearrow$) : la nature essaie d'augmenter le minimum pour rester en équilibre : elle ajoute quelque chose.
+				\item Le flux net peut être énergie, mouvement, quantité\dots\ selon le phénomène.
+			\end{itemize}
+		\end{B}
+		\begin{B}[green!60!black]{Énergie électromagnétique}
+			Localisée au même endroit que $\E$ et $\Bv$. On mesure par la \K{densité}, car $\E,\Bv$ varient dans le temps ; $\omega$ permet de suivre comment l'énergie se propage. Énergie EM = Rayonnement.
+			\[\f{\omega_{em}=\omega_e+\omega_m=\tfrac12\varepsilon_0E^2+\tfrac1{2\mu_0}B^2}\]
+		\end{B}
+		\begin{B}[green!60!black]{Vecteur de Poynting}
+			Décrit la trajectoire de propagation de l'énergie EM.
+			\[\f{\Pv=\frac1{\mu_0}\E\wedge\Bv}\quad\langle\Pv\rangle=\frac1T\int_0^T|\Pv|\,dt\]
+			($T$ : période). Énergie EM dans un système : puissance moyenne
+			\[\f{P_{moy}=\iint_S\langle\Pv\rangle\,dS}\]
+			Dans le vide, onde selon $x$, $k=\omega/c$ :
+			\[\E=E_0\cos(kx-\omega t)\,\vec e_y,\quad\Bv=\tfrac{E_0}c\cos(kx-\omega t)\,\vec e_z\]
+			\[\Pv=\frac{E_0^2}{\mu_0c}\cos^2(kx-\omega t)\,\vec e_x,\quad\f{\langle\Pv\rangle=\tfrac12\varepsilon_0cE_0^2\,\vec e_x}\]
+			$\E$, $\Bv$ et la direction de propagation : perpendiculaires deux à deux.
+			\begin{center}\begin{tikzpicture}[scale=.8]
+					\draw[->,thick](0,0)--(0,1)node[right]{$\E$};
+					\draw[->,thick](0,0)--(-.7,-.6)node[left]{$\Bv$};
+					\draw[->,thick](0,0)--(1.5,0)node[right]{$\Pv$};
+			\end{tikzpicture}\end{center}
+		\end{B}
+		\begin{B}[green!60!black]{Théorème de Poynting}
+			\[\f{\dv\Pv+\dt{\omega_{em}}+\J\cdot\E=0}\]
+			\begin{itemize}
+				\item $\dv\Pv>0$ : énergie qui sort de cet endroit ; $<0$ : qui entre.
+				\item $\partial\omega_{em}/\partial t$ : comment la quantité d'énergie change.
+				\item $\J\cdot\E$ : puissance par unité de volume que le champ donne aux charges. Conducteur ohmique : $\J=\gamma\E$, $\J\cdot\E=\gamma E^2\ge0$ : les électrons heurtent les atomes, l'énergie devient chaleur (un fil parcouru par un courant chauffe).
+			\end{itemize}
+			\K{Démonstration.}
+			\[\rot\Bv=\mu_0\J+\mu_0\varepsilon_0\dt\E\ (1),\quad\rot\E=-\dt\Bv\ (2)\]
+			$\E\cdot(1)$ : $\E\cdot(\rot\Bv)=\mu_0\E\cdot\J+\mu_0\varepsilon_0\E\cdot\dt\E$
+			\[\varepsilon_0\E\dt\E=\varepsilon_0\dt{E^2}=\varepsilon_0\tfrac12\dt{E^2}=\dt{\omega_e}\ \W{9}\quad\Big(x=\tfrac{(x^2)'}2\Big)\]
+			\[\E\cdot(\rot\Bv)=\mu_0\E\cdot\J+\mu_0\dt{\omega_e}\ (\alpha)\]
+			$\Bv\cdot(2)$ : $\Bv\cdot\dt\Bv=\tfrac12\dt{B^2}=\tfrac{\mu_0}{2\mu_0}\dt{B^2}=\mu_0\dt{\omega_m}$
+			\[\Bv\cdot(\rot\E)=-\mu_0\dt{\omega_m}\ (\beta)\]
+			$(\alpha)-(\beta)$, puis identité $\E\cdot(\rot\Bv)-\Bv\cdot(\rot\E)=-\dv(\E\wedge\Bv)$ :
+			\[-\dv\Big(\tfrac1{\mu_0}\E\wedge\Bv\Big)=\E\cdot\J+\dt{\omega_{em}}\]
+			\K{Vide} ($\J=0$) : $\dv\Pv+\dt{\omega_{em}}=0$.\\
+			\K{Forme intégrale} :
+			\[\int_V\dv\Pv\,d\tau+\int_V\dt{\omega_{em}}d\tau=-\int_V\J\cdot\E\,d\tau\]
+			\[\f{\oint_S\Pv\cdot d\vec S+\frac d{dt}\int_V\omega_{em}\,d\tau=-P_{Joule}}\]
+			\begin{itemize}
+				\item $\oint_S\Pv\cdot d\vec S$ : flux d'énergie sortant à travers $S$.
+				\item $\frac d{dt}\int_V\omega_{em}d\tau$ : variation de l'énergie stockée dans $V$.
+				\item $-P_{Joule}$ : puissance cédée aux charges dans $V$.
+			\end{itemize}
+		\end{B}
+		\begin{B}[violet]{Onde Plane Progressive (OPP)}
+			Onde plane qui change sa propagation vers une direction fixe, à tout instant $t$ :
+			\[\vec e_u=\alpha\vec e_x+\beta\vec e_y+\gamma\vec e_z,\quad\alpha^2+\beta^2+\gamma^2=1\]
+			\K{Équation} (et selon $Ox$ : $u\to x$) :
+			\[\f{\frac{\partial^2f(u,t)}{\partial u^2}-\frac1{c^2}\frac{\partial^2f(u,t)}{\partial t^2}=0}\]
+			\K{Solution générale} = superposition de deux OPP :
+			\[\f{F(u,t)=f(u-ct)+g(u+ct)}\]
+			\begin{itemize}
+				\item $f(u-ct)$ : propagation \textbf{sans déformation}, sens des $x$ \K{croissants}.
+				\item $g(u+ct)$ : sans déformation, sens des $x$ \K{décroissants}.
+				\item Superposition : avant, les deux ondes se rapprochent ; pendant, on additionne $(f+g)$ ; après, chaque onde garde sa forme.
+			\end{itemize}
+			\begin{center}\begin{tikzpicture}[scale=.6]
+					\draw[->](0,0)--(7,0)node[right]{$x$};
+					\draw[thick,domain=0:3,samples=60]plot(\x,{exp(-6*(\x-1.5)^2)});
+					\draw[thick,dashed,domain=3:6,samples=60]plot(\x,{exp(-6*(\x-4.5)^2)});
+					\node at(1.5,1.4){$t=0$};\node at(4.5,1.4){$t_1>0$};\draw[->](2,.8)--node[above]{$ct_1$}(4,.8);
+			\end{tikzpicture}\end{center}
+			\K{Remarques} : la plupart du temps l'OPP se propage dans un sens, on néglige l'une des fonctions ($f=0$ ou $g=0$), donc on parle d'OPP monochromatique.\W{10} $\E$ et $\Bv$ sont perpendiculaires au sens de propagation $\vec e_x$ : ils sont \K{transverses}.
+		\end{B}
+		\begin{B}[violet]{Structure de l'OPP dans le vide}
+			$\rho=0,\J=\vec0$ : OEM se propageant \textbf{sans atténuation} à la vitesse $c$, $\E$ et $\Bv$ uniformes sur tout plan perpendiculaire à la propagation.
+			\[\f{\|\E\|=c\|\Bv\|}\]
+			Cette relation semble que $\omega_e=\omega_m$. $\vec\pi$ dirigé vers $\vec u_z$.
+		\end{B}
+		\begin{B}[violet]{Onde Sphérique Progressive}
+			S'éloigne de sa source à tout instant. $\E,\Bv$ ne dépendent que de $r=\|\vec r\|$ : $\E(r,t),\Bv(r,t)$, $F(r,t)$. $(\Bv,\E,\vec u_z)$ : trièdre direct $\to$ \K{transversale} ($\E\perp\Bv\perp\vec u_z$, en phase). Même $r$ $\Rightarrow$ même valeur $F(r,t)$.
+			\[\f{\frac{\partial^2}{\partial r^2}(rF)-\frac1{c^2}\frac{\partial^2}{\partial t^2}(rF)=0}\]
+			\[\f{F(r,t)=\frac1r\big[f(r-ct)+g(r+ct)\big]}\]
+			L'intensité diminue quand $r$ augmente. Loin de la source, dans une petite région, on la considère comme une OPP.
+		\end{B}
+		\begin{B}[violet]{OPP Monochromatique / Harmonique}
+			\K{Fréquence unique} (pulsation $\omega=2\pi f$) :
+			\[\f{F(M,t)=F_m\cos(\vec k\cdot\vec r-\omega t+\varphi)}\]
+			($F_m$ : amplitude). Les complexes facilitent le calcul (dérivées, intégrales) par rapport à $\cos$ et $\sin$ : $e^{j\theta}=\cos\theta+j\sin\theta$.
+			\[\underline F=\underline{F_m}e^{j(\vec k\cdot\vec r-\omega t)},\quad\underline{F_m}=F_me^{j\varphi}\]
+			\[\underline{\E}=\underline{\E_0}e^{j(\vec k\cdot\vec r-\omega t)},\quad\underline{\Bv}=\underline{\Bv_0}e^{j(\vec k\cdot\vec r-\omega t)}\]
+			En physique on ne travaille pas avec $\mathrm{Im}$, seulement avec la valeur réelle :
+			\[\f{\E=\mathrm{Re}[\underline{\E}(\vec r,t)]}\qquad\f{\Bv=\mathrm{Re}[\underline{\Bv}(\vec r,t)]}\]
+		\end{B}
+		\begin{B}[red]{(!) À vérifier avec le prof}
+			\begin{enumerate}
+				\item $\iiint_V\dv\vec f\,d\tau=\oiint_S\vec f\cdot d\vec S$
+				\item Lenz : conservation de l'\textbf{énergie}.
+				\item ...peut produire un champ \textbf{magnétique}.
+				\item $\rho=0$, $\J=\vec0$ : aucune source ; $\E,\Bv$ peuvent exister (ondes).
+				\item Partie induite : $\E=-\dt\A$
+				\item Isotrope $\ne$ isentrope.
+				\item $\rot\E=-\dt\Bv$
+				\item Convexe $\cup$ : $f''>0$ ; concave $\cap$ : $f''<0$.
+				\item $\varepsilon_0\E\cdot\dt\E=\frac{\varepsilon_0}2\dt{E^2}=\dt{\omega_e}$
+				\item Un seul sens $\ne$ monochromatique (= une seule fréquence).
+			\end{enumerate}
+		\end{B}
+	\end{multicols*}
+\end{document}
