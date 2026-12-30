@@ -4,7 +4,7 @@ had readme jm3t fih ga3 videos that would'nt take too long, and that would reall
 
 ## 1. Lois dyal Kirchhoff (ch. 1-2)
 
-### [Nœud](https://www.youtube.com/watch?v=C5gf_RAtQF4)
+### [Nœud](https://www.youtube.com/watch?v=C5gf_RAtQF4) :
 
 <p align="center">
   <a href="https://www.youtube.com/watch?v=C5gf_RAtQF4">
@@ -12,7 +12,7 @@ had readme jm3t fih ga3 videos that would'nt take too long, and that would reall
   </a>
 </p>
 
-### [Loi des nœuds](https://www.youtube.com/watch?v=lNXpVFcJqrM)
+### [Loi des nœuds](https://www.youtube.com/watch?v=lNXpVFcJqrM) :
 
 <p align="center">
   <a href="https://www.youtube.com/watch?v=lNXpVFcJqrM">
@@ -20,7 +20,7 @@ had readme jm3t fih ga3 videos that would'nt take too long, and that would reall
   </a>
 </p>
 
-### [Loi des mailles](https://www.youtube.com/watch?v=HaZdAFgwuRw)
+### [Loi des mailles](https://www.youtube.com/watch?v=HaZdAFgwuRw) :
 
 <p align="center">
   <a href="https://www.youtube.com/watch?v=HaZdAFgwuRw">
@@ -28,7 +28,7 @@ had readme jm3t fih ga3 videos that would'nt take too long, and that would reall
   </a>
 </p>
 
-### [Diviseur de tension](https://www.youtube.com/watch?v=TjhLz6KlRK8)
+### [Diviseur de tension](https://www.youtube.com/watch?v=TjhLz6KlRK8) :
 
 <p align="center">
   <a href="https://www.youtube.com/watch?v=TjhLz6KlRK8">
@@ -38,7 +38,7 @@ had readme jm3t fih ga3 videos that would'nt take too long, and that would reall
 
 ## 2. Théorèmes (ch. 3):
 
-### [Thévenin](https://www.youtube.com/watch?v=pwHepnlUfZ0)
+### [Thévenin](https://www.youtube.com/watch?v=pwHepnlUfZ0) :
 
 <p align="center">
   <a href="https://www.youtube.com/watch?v=pwHepnlUfZ0">
@@ -46,9 +46,7 @@ had readme jm3t fih ga3 videos that would'nt take too long, and that would reall
   </a>
 </p>
 
-Fih 3 exercices mfsslin.
-
-### [Thévenin w Norton : exercice](https://www.youtube.com/watch?v=dmhs9x92atA)
+### [Thévenin w Norton : exercice](https://www.youtube.com/watch?v=dmhs9x92atA) :
 
 <p align="center">
   <a href="https://www.youtube.com/watch?v=dmhs9x92atA">
@@ -56,7 +54,7 @@ Fih 3 exercices mfsslin.
   </a>
 </p>
 
-### [Superposition](https://youtube.com/watch?v=JMyd0YtZAAM)
+### [Superposition](https://youtube.com/watch?v=JMyd0YtZAAM) :
 
 <p align="center">
   <a href="https://youtube.com/watch?v=JMyd0YtZAAM">
@@ -64,7 +62,7 @@ Fih 3 exercices mfsslin.
   </a>
 </p>
 
-### [Thévenin, Norton, Millman](https://m.youtube.com/watch?v=KNRF7aWmvhw)
+### [Thévenin, Norton, Millman](https://m.youtube.com/watch?v=KNRF7aWmvhw) :
 
 <p align="center">
   <a href="https://m.youtube.com/watch?v=KNRF7aWmvhw">
@@ -74,7 +72,7 @@ Fih 3 exercices mfsslin.
 
 ## 3. Régime transitoire (ch. 4)
 
-### [RC, RL, RLC](https://www.youtube.com/watch?v=70uE4YAXxm4)
+### [RC, RL, RLC](https://www.youtube.com/watch?v=70uE4YAXxm4) :
 
 <p align="center">
   <a href="https://www.youtube.com/watch?v=70uE4YAXxm4">
@@ -84,7 +82,7 @@ Fih 3 exercices mfsslin.
 
 ## 4. Régime sinusoïdal (ch. 5)
 
-### [Impédances complexes](https://m.youtube.com/watch?v=Lv0YQXAnm_k)
+### [Impédances complexes](https://m.youtube.com/watch?v=Lv0YQXAnm_k) :
 
 <p align="center">
   <a href="https://m.youtube.com/watch?v=Lv0YQXAnm_k">
@@ -92,7 +90,7 @@ Fih 3 exercices mfsslin.
   </a>
 </p>
 
-### [Puissance](https://www.youtube.com/watch?v=7d_hJc7F24U)
+### [Puissance](https://www.youtube.com/watch?v=7d_hJc7F24U) :
 
 <p align="center">
   <a href="https://www.youtube.com/watch?v=7d_hJc7F24U">
@@ -100,4 +98,4 @@ Fih 3 exercices mfsslin.
   </a>
 </p>
 
-### [Résonance RLC : page ](https://www.physagreg.fr/electrocinetique-5-resonances-rlc-serie.php)
+### [Résonance RLC : page ](https://www.physagreg.fr/electrocinetique-5-resonances-rlc-serie.php) :
